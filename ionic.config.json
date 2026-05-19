@@ -1,0 +1,7 @@
+{
+  "name": "Papelada",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
