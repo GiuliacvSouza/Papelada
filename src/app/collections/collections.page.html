@@ -1,0 +1,84 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title class="page-title">Minhas Colecoes</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="avatar-btn" fill="clear" routerLink="/perfil" routerDirection="forward">
+        <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list lines="none" class="collections-list">
+    <ion-item-group *ngFor="let collection of collections" class="collection-group">
+        <ion-item-divider class="collection-divider">
+          <ion-label class="collection-name">{{ collection.name }}</ion-label>
+          <ion-buttons slot="end">
+            <ion-button fill="clear" size="small" (click)="onEditCollection(collection)">
+              <ion-icon name="pencil-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" size="small" color="danger" (click)="confirmDeleteCollection(collection)">
+              <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-item-divider>
+
+      <ion-text *ngIf="collection.books.length === 0" class="state-text">
+        <p>Esta colecao ainda nao tem livros.</p>
+      </ion-text>
+
+      <ion-item *ngIf="collection.books.length > 0" class="scroll-item" lines="none">
+        <app-books-grid
+          [books]="collection.books"
+          [button]="true"
+          layout="scroll"
+          (bookClick)="onBookClick($event)"
+        ></app-books-grid>
+      </ion-item>
+    </ion-item-group>
+  </ion-list>
+
+  <ion-row class="create-row">
+    <ion-col class="ion-text-center">
+      <ion-button
+        class="create-btn"
+        fill="solid"
+        shape="round"
+        (click)="onCreateCollection()"
+      >
+        <ion-label>Criar nova Colecao</ion-label>
+      </ion-button>
+    </ion-col>
+  </ion-row>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button class="add-fab" (click)="onCreateCollection()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <ion-tab-bar class="bottom-tab-bar">
+    <ion-tab-button tab="home" class="tab-button" routerLink="/home" routerDirection="root">
+      <ion-icon name="home-outline"></ion-icon>
+      <ion-label>Inicio</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="library" class="tab-button" routerLink="/library" routerDirection="root">
+      <ion-icon name="book-outline"></ion-icon>
+      <ion-label>Biblioteca</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="list" class="tab-button tab-button--active" routerLink="/collections" routerDirection="root">
+      <ion-icon name="list"></ion-icon>
+      <ion-label>Listas</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="search" class="tab-button" routerLink="/search" routerDirection="root">
+      <ion-icon name="search-outline"></ion-icon>
+      <ion-label>Buscar</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-footer>

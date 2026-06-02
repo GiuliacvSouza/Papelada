@@ -1,0 +1,118 @@
+// === Tokens ===
+$color-primary:     #7b5ea7;
+$color-selected:    #c9830a;
+$color-card-border: #4a90d9;
+$color-divider:     #e0e0e0;
+$color-bg:          #f2f2f2;
+$color-card-bg:     #ffffff;
+$color-text:        #1a1a1a;
+$color-text-muted:  #555555;
+$radius-card:       12px;
+
+:host {
+  display: flex;
+  flex-direction: column;
+}
+
+// === Header ===
+ion-header ion-toolbar {
+  --background: #{$color-card-bg};
+
+  ion-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: $color-text;
+  }
+
+  ion-button {
+    --color: #{$color-text-muted};
+  }
+}
+
+// === Content ===
+ion-content {
+  --background: #{$color-bg};
+}
+
+// === Shared card base ===
+ion-card {
+  --background: #{$color-card-bg};
+  border-radius: $radius-card;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  margin: 0 0 12px 0;
+
+  ion-card-header {
+    padding: 14px 16px 8px;
+
+    ion-card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: $color-text;
+    }
+  }
+
+  ion-list {
+    background: transparent;
+    padding: 0;
+  }
+
+  ion-item {
+    --background: transparent;
+    --border-color: #{$color-divider};
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --min-height: 46px;
+
+    ion-label {
+      font-size: 15px;
+      color: $color-text-muted;
+      margin: 10px 0;
+    }
+  }
+}
+
+// === Listas card — borda azul tracejada ===
+.listas-card {
+  border: 2px dashed $color-card-border;
+  box-shadow: none;
+
+  .label-selected {
+    color: $color-selected !important;
+    font-weight: 500;
+  }
+}
+
+// === Coleções card ===
+.colecoes-card {
+  ion-item {
+    --min-height: 50px;
+
+    ion-checkbox {
+      --size: 20px;
+      --border-radius: 3px;
+      --border-color: #{$color-text};
+      --border-color-checked: #{$color-text};
+      --background-checked: #{$color-text};
+      --checkmark-color: #{$color-card-bg};
+      --border-width: 2px;
+      margin-inline-end: 12px;
+
+      &::part(label) {
+        font-size: 15px;
+        color: $color-text-muted;
+      }
+    }
+  }
+}
+
+// === Footer ===
+ion-footer ion-toolbar {
+  --background: #{$color-card-bg};
+  padding: 8px 16px;
+
+  ion-button {
+    --background: #{$color-primary};
+    --border-radius: 10px;
+    font-weight: 600;
+  }
+}

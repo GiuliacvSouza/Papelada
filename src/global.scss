@@ -25,6 +25,8 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap');
+
 /**
  * Ionic Dark Mode
  * -----------------------------------------------------
@@ -34,4 +36,160 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+/* @import "@ionic/angular/css/palettes/dark.system.css"; */
+
+html,
+body,
+app-root,
+ion-app {
+  background: #f4efe7;
+}
+
+:root {
+  --app-bg: #f5f3ee;
+  --app-surface: #ffffff;
+  --app-tab-surface: #e9e4dc;
+  --app-title: #1a1a1a;
+  --app-text: #2c2c2c;
+  --app-muted: #7a7a7a;
+  --app-accent: #9b8ea0;
+  --app-fab: #8c8070;
+  --app-fab-active: #71675a;
+  --app-fab-hover: #9b9081;
+  --app-tab-active-bg: #c6b899;
+  --app-tab-active: #6a512a;
+  --app-tab-idle: #6b6b6b;
+  --app-border: #e0ddd6;
+  --app-page-x: 20px;
+  --app-footer-height: 72px;
+  --app-fab-offset-bottom: 92px;
+  --app-book-gap: 10px;
+  --app-font-title: 700 22px/1.2 Georgia, serif;
+  --app-font-body: 'DM Sans', system-ui, sans-serif;
+  --app-font-display: 'Playfair Display', Georgia, serif;
+  --app-warm: #c8a96e;
+  --app-gold: #e8b84b;
+  --app-avatar-bg: #f0e8df;
+  --app-muted-date: #888888;
+}
+
+ion-content {
+  --background: var(--app-bg);
+  --padding-bottom: 110px;
+  font-family: var(--app-font-body);
+}
+
+ion-header {
+  background: var(--app-bg);
+  box-shadow: none;
+
+  ion-toolbar {
+    --background: var(--app-bg);
+    --border-width: 0;
+    --padding-start: var(--app-page-x);
+    --padding-end: var(--app-page-x);
+  }
+
+  ion-toolbar:first-of-type {
+    --min-height: 64px;
+    padding-top: 12px;
+  }
+}
+
+.page-title {
+  font: var(--app-font-title);
+  color: var(--app-title);
+  letter-spacing: 0.5px;
+  padding-inline-start: 0;
+  text-transform: uppercase;
+}
+
+.avatar-btn {
+  --color: var(--app-accent);
+
+  ion-icon {
+    color: var(--app-accent);
+    font-size: 32px;
+  }
+}
+
+.books-col {
+  overflow: hidden;
+  padding: 18px 0 0;
+}
+
+ion-fab[slot="fixed"] {
+  bottom: var(--app-fab-offset-bottom);
+  right: 16px;
+}
+
+.add-fab {
+  --background: var(--app-fab);
+  --background-activated: var(--app-fab-active);
+  --background-hover: var(--app-fab-hover);
+  --border-radius: 50%;
+  --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  --color: var(--app-surface);
+  height: 52px;
+  width: 52px;
+
+  ion-icon {
+    font-size: 26px;
+  }
+}
+
+ion-footer {
+  --background: transparent;
+}
+
+.bottom-tab-bar {
+  --background: var(--app-tab-surface);
+  --border: none;
+  height: var(--app-footer-height);
+  justify-content: space-around;
+  padding: 0 16px;
+}
+
+.tab-button {
+  --background: transparent;
+  --color: var(--app-tab-idle);
+  --color-selected: var(--app-tab-active);
+  --ripple-color: transparent;
+  height: var(--app-footer-height);
+  max-width: 80px;
+  min-width: 60px;
+  overflow: visible;
+  position: relative;
+
+  ion-icon {
+    font-size: 24px;
+    margin-bottom: 2px;
+    position: relative;
+    z-index: 1;
+  }
+
+  ion-label {
+    font: 500 10px/1 var(--app-font-body);
+    letter-spacing: 0.01em;
+    margin-top: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  &--active {
+    --color: var(--app-tab-active);
+
+    &::before {
+      background: var(--app-tab-active-bg);
+      border-radius: 50%;
+      content: "";
+      height: 50px;
+      left: 50%;
+      position: absolute;
+      top: 10px;
+      transform: translateX(-50%);
+      width: 50px;
+      z-index: 0;
+    }
+  }
+}

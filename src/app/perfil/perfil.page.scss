@@ -1,0 +1,100 @@
+ion-header ion-toolbar:first-of-type {
+  --min-height: 52px;
+  --padding-start: 8px;
+  padding-top: 0;
+}
+
+.back-btn {
+  --color: var(--app-title);
+  --icon-font-size: 20px;
+}
+
+.profile-header {
+  padding: 8px 16px 24px;
+  text-align: center;
+
+  ion-row {
+    margin-bottom: 10px;
+
+    &:last-of-type {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.profile-avatar {
+  align-items: center;
+  background: #e8e0f5;
+  border-radius: 50%;
+  display: flex;
+  height: 96px;
+  justify-content: center;
+  margin: 0 auto;
+  width: 96px;
+
+  .avatar-icon {
+    color: #6b4eaf;
+    font-size: 52px;
+  }
+}
+
+.profile-name {
+  color: var(--app-title);
+  display: block;
+  font: 700 20px/1.2 Georgia, serif;
+  text-align: center;
+}
+
+.profile-bio {
+  color: #6b6b6b;
+  display: block;
+  font: italic 400 13px/1.5 Georgia, serif;
+  text-align: center;
+}
+
+.settings-card {
+  --background: var(--app-surface);
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  margin: 0 16px 16px;
+
+  ion-card-header {
+    padding: 16px 16px 4px;
+  }
+
+  .card-section-title {
+    color: var(--app-title);
+    font: 700 16px/1 system-ui, sans-serif;
+  }
+
+  ion-card-content {
+    padding: 0;
+  }
+
+  ion-list {
+    background: transparent;
+    padding: 0;
+  }
+
+  ion-item {
+    --background: transparent;
+    --border-color: #e8e5de;
+    --detail-icon-color: #6b6b6b;
+    --detail-icon-font-size: 16px;
+    --inner-padding-end: 8px;
+    --min-height: 52px;
+    --padding-end: 8px;
+    --padding-start: 16px;
+
+    ion-label {
+      color: var(--app-text);
+      font: 400 14px/1 system-ui, sans-serif;
+    }
+
+    .item-icon {
+      color: #6b6b6b;
+      font-size: 20px;
+      margin-inline-end: 12px;
+    }
+  }
+}

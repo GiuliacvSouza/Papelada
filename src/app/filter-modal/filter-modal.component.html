@@ -1,0 +1,77 @@
+<!-- Handle de arrastar (sheet modal) -->
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Filtros</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">
+        <ion-icon name="close-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Listas -->
+  <ion-card class="listas-card">
+    <ion-card-header>
+      <ion-card-title>Listas</ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="ion-no-padding">
+      <ion-list lines="full">
+        <ion-item button detail="false"
+          [class.item-selected]="selectedLista === 'ativa'"
+          (click)="selectLista('ativa')">
+          <ion-label [class.label-selected]="selectedLista === 'ativa'">Ativa</ion-label>
+        </ion-item>
+        <ion-item button detail="false"
+          [class.item-selected]="selectedLista === 'pendente'"
+          (click)="selectLista('pendente')">
+          <ion-label [class.label-selected]="selectedLista === 'pendente'">Pendente</ion-label>
+        </ion-item>
+        <ion-item button detail="false"
+          [class.item-selected]="selectedLista === 'concluida'"
+          (click)="selectLista('concluida')">
+          <ion-label [class.label-selected]="selectedLista === 'concluida'">Concluída</ion-label>
+        </ion-item>
+        <ion-item button detail="false" lines="none"
+          [class.item-selected]="selectedLista === 'interrompida'"
+          (click)="selectLista('interrompida')">
+          <ion-label [class.label-selected]="selectedLista === 'interrompida'">Interrompida</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Coleções -->
+  <ion-card class="colecoes-card">
+    <ion-card-header>
+      <ion-card-title>Coleções</ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="ion-no-padding">
+      <ion-text *ngIf="!colecoes || colecoes.length === 0" class="state-text">
+        <p>Ainda não existem coleções criadas pelo utilizador.</p>
+      </ion-text>
+
+      <ion-list *ngIf="colecoes && colecoes.length > 0" lines="full">
+        <ion-item *ngFor="let colecao of colecoes; let last = last" [lines]="last ? 'none' : 'full'">
+          <ion-checkbox
+            slot="start"
+            [(ngModel)]="colecao.checked"
+            labelPlacement="end">
+            {{ colecao.nome }}
+          </ion-checkbox>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <ion-toolbar>
+    <ion-button expand="block" (click)="applyFilter()">
+      Aplicar Filtros
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

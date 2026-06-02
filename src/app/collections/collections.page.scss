@@ -1,0 +1,58 @@
+.collections-list {
+  --background: transparent;
+  --ion-item-background: transparent;
+  background: transparent;
+  padding: 8px 0 0;
+}
+
+.collection-group {
+  margin-bottom: 8px;
+}
+
+.collection-divider {
+  --background: #eae7e0;
+  --color: var(--app-title);
+  --inner-padding-end: 0;
+  --min-height: 44px;
+  --padding-end: var(--app-page-x);
+  --padding-start: var(--app-page-x);
+  border-bottom: none;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%);
+  margin: 0 0 12px;
+  position: relative;
+  width: 70%;
+
+  .collection-name {
+    color: var(--app-title);
+    font: 500 15px/1 system-ui, sans-serif;
+  }
+}
+
+.scroll-item {
+  --background: transparent;
+  --inner-padding-end: 0;
+  --padding-end: 0;
+  --padding-start: 0;
+  overflow: hidden;
+}
+
+.create-row {
+  padding: 24px 0 100px;
+}
+
+.create-btn {
+  --background: var(--app-fab);
+  --background-activated: var(--app-fab-active);
+  --background-hover: var(--app-fab-hover);
+  --border-radius: 50px;
+  --box-shadow: none;
+  --color: var(--app-surface);
+  --padding-end: 32px;
+  --padding-start: 32px;
+  height: 48px;
+
+  ion-label {
+    font: 500 15px/1 system-ui, sans-serif;
+    letter-spacing: 0.2px;
+  }
+}

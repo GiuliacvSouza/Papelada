@@ -1,2 +1,11 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+
+:root {
+  --ion-background-color: #f4efe7;
+  --ion-background-color-rgb: 244, 239, 231;
+  --ion-text-color: #2e2e2e;
+  --ion-text-color-rgb: 46, 46, 46;
+  --ion-toolbar-background: #f4efe7;
+  --ion-card-background: #fffaf3;
+}

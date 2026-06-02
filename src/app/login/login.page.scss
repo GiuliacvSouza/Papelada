@@ -1,0 +1,166 @@
+// =============================================
+// LOGIN PAGE STYLES
+// =============================================
+
+ion-content.login-content {
+  --background: #f5f0e8;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+// --- Background butterfly decorations ---
+ion-img.butterfly {
+  position: absolute;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+
+  &.butterfly-1 { top: 4%;  left: 5%;  width: 52px; transform: rotate(-15deg); }
+  &.butterfly-2 { top: 8%;  right: 8%; width: 44px; transform: rotate(20deg);  }
+  &.butterfly-3 { top: 22%; left: 78%; width: 36px; transform: rotate(-30deg); }
+  &.butterfly-4 { bottom: 25%; left: 6%;  width: 48px; transform: rotate(10deg);  }
+  &.butterfly-5 { bottom: 10%; right: 5%; width: 40px; transform: rotate(-20deg); }
+  &.butterfly-6 { top: 55%; left: 2%;   width: 30px; transform: rotate(25deg);  }
+}
+
+ion-img.crane {
+  position: absolute;
+  opacity: 0.30;
+  pointer-events: none;
+  z-index: 0;
+
+  &.crane-1 { bottom: 18%; right: 10%; width: 70px; transform: rotate(-5deg); }
+}
+
+// --- Grid / Layout ---
+.login-grid {
+  height: 100%;
+  padding: 0;
+}
+
+.login-row {
+  min-height: 100vh;
+}
+
+// --- Card ---
+ion-card.login-card {
+  margin: 0 16px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
+  background: #ffffff;
+  position: relative;
+  z-index: 1;
+
+  ion-card-content {
+    padding: 28px 24px 20px;
+  }
+}
+
+// --- Title ---
+.card-title h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 20px 0;
+  font-family: 'Georgia', serif;
+}
+
+// --- Label rows ---
+.label-row {
+  margin-top: 12px;
+  margin-bottom: 4px;
+  padding: 0;
+
+  ion-col {
+    padding: 0;
+  }
+}
+
+.field-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.required-label {
+  font-size: 12px;
+  color: #999;
+}
+
+// --- Form items ---
+ion-item.form-item {
+  --background: #f8f8f8;
+  --border-color: #e0e0e0;
+  --border-radius: 8px;
+  --border-width: 1px;
+  --inner-padding-end: 8px;
+  --padding-start: 12px;
+  --highlight-color-focused: #1a1a1a;
+  --highlight-height: 2px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin-bottom: 0;
+
+  &.item-valid {
+    --border-color: #2dd36f;
+    border-color: #2dd36f;
+  }
+}
+
+ion-input.form-input {
+  --color: #1a1a1a;
+  --placeholder-color: #b0b0b0;
+  font-size: 14px;
+}
+
+.validation-icon {
+  font-size: 20px;
+}
+
+// --- Eye button ---
+.eye-btn {
+  --padding-start: 4px;
+  --padding-end: 4px;
+  height: 36px;
+}
+
+// --- Forgot password ---
+.forgot-text p {
+  font-size: 12px;
+  color: #888;
+  margin: 6px 0 16px;
+  cursor: pointer;
+}
+
+// --- Continue button ---
+ion-button.continue-btn {
+  --background: #1a1a1a;
+  --background-activated: #333;
+  --border-radius: 8px;
+  --color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  height: 48px;
+  margin-top: 4px;
+}
+
+// --- Register link ---
+.register-row {
+  margin-top: 14px;
+}
+
+.no-account-text span {
+  font-size: 13px;
+  color: #888;
+}
+
+.cadastre-link span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a1a1a;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+}

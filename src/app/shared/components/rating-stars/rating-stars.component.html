@@ -1,0 +1,17 @@
+<ion-buttons
+  class="rating-stars"
+  [class.rating-stars--readonly]="readonly"
+  [class.rating-stars--small]="size === 'small'"
+  [class.rating-stars--large]="size === 'large'"
+>
+  <ion-button
+    *ngFor="let value of starValues"
+    fill="clear"
+    class="star-button"
+    [attr.aria-label]="'Selecionar ' + value + ' estrelas'"
+    [disabled]="readonly"
+    (click)="selectRating(value)"
+  >
+    <ion-icon slot="icon-only" [name]="getStarIcon(value)"></ion-icon>
+  </ion-button>
+</ion-buttons>

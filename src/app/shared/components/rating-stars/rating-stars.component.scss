@@ -1,0 +1,53 @@
+.rating-stars {
+  display: inline-flex;
+  gap: 2px;
+  min-height: 32px;
+
+  .star-button {
+    --color: var(--app-gold);
+    --padding-end: 0;
+    --padding-start: 0;
+    height: 32px;
+    margin: 0;
+    width: 30px;
+  }
+
+  ion-icon {
+    color: var(--app-gold);
+    font-size: 22px;
+  }
+}
+
+.rating-stars--small {
+  min-height: 22px;
+
+  .star-button {
+    height: 22px;
+    width: 20px;
+  }
+
+  ion-icon {
+    font-size: 15px;
+  }
+}
+
+.rating-stars--large {
+  min-height: 40px;
+
+  .star-button {
+    height: 40px;
+    width: 38px;
+  }
+
+  ion-icon {
+    font-size: 30px;
+  }
+}
+
+.rating-stars--readonly {
+  pointer-events: none;
+
+  .star-button {
+    opacity: 1;
+  }
+}

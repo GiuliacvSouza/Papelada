@@ -1,0 +1,50 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.books-grid {
+  --books-grid-x: 20px;
+  --books-grid-bottom: 80px;
+
+  padding: 12px var(--books-grid-x) var(--books-grid-bottom);
+  width: 100%;
+
+  ion-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    row-gap: 16px;
+  }
+
+  ion-col {
+    padding: 0 5px;
+  }
+}
+
+.books-grid--scroll {
+  --books-grid-bottom: 8px;
+
+  overflow: hidden;
+  padding-top: 0;
+
+  ion-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 8px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  ion-col {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+    scroll-snap-align: start;
+  }
+}

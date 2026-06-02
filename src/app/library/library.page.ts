@@ -1,0 +1,51 @@
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router } from '@angular/router';
+
+import { BookCardData } from '../shared/components/book-card/book-card.component';
+import {
+  LibraryBook,
+  LibraryDataService,
+  ReadingStatus,
+} from '../shared/services/library-data.service';
+
+export type BookStatus = ReadingStatus;
+
+@Component({
+  selector: 'app-library',
+  standalone: false,
+  templateUrl: './library.page.html',
+  styleUrls: ['./library.page.scss'],
+})
+export class LibraryPage implements OnInit {
+  selectedSegment: BookStatus = 'concluidas';
+  books: LibraryBook[] = [];
+
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly libraryDataService = inject(LibraryDataService);
+  private readonly router = inject(Router);
+
+  ngOnInit(): void {
+    this.libraryDataService
+      .getReadings()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(books => {
+        this.books = books;
+      });
+  }
+
+  get filteredBooks(): LibraryBook[] {
+    return this.books.filter(book => book.status === this.selectedSegment);
+  }
+
+  onSegmentChange(event: CustomEvent): void {
+    this.selectedSegment = event.detail.value as BookStatus;
+  }
+
+  onBookClick(book: BookCardData): void {
+    if (book.id) {
+      this.router.navigate(['/book-detail', book.id]);
+    }
+  }
+
+}

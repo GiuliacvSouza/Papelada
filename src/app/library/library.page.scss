@@ -1,0 +1,31 @@
+.segment-toolbar {
+  --min-height: 44px;
+  --padding-end: 0;
+  --padding-start: 0;
+  padding-bottom: 0;
+}
+
+.custom-segment {
+  --background: transparent;
+  padding: 0 12px;
+
+  ion-segment-button {
+    --border-radius: 0;
+    --color: var(--app-muted);
+    --color-checked: var(--app-title);
+    --indicator-color: var(--app-title);
+    --indicator-height: 2px;
+    --padding-end: 8px;
+    --padding-start: 8px;
+    --ripple-color: transparent;
+    flex: 0 0 auto;
+    min-width: unset;
+
+    ion-label {
+      font: 500 13px/1 system-ui, sans-serif;
+      letter-spacing: 0.1px;
+      text-transform: none;
+      white-space: nowrap;
+    }
+  }
+}

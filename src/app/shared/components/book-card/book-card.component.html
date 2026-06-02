@@ -1,0 +1,13 @@
+<ion-card
+  class="book-card"
+  [button]="button"
+  (click)="onCardClick()"
+  [attr.aria-label]="button ? 'Abrir livro ' + displayTitle : null"
+>
+  <ion-img [src]="coverSrc" [alt]="displayTitle" class="book-cover"></ion-img>
+
+  <ion-card-content class="book-info">
+    <ion-text class="book-title">{{ displayTitle }}</ion-text>
+    <ion-text class="book-author">{{ displayAuthor }}</ion-text>
+  </ion-card-content>
+</ion-card>

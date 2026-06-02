@@ -1,20 +1,75 @@
-<ion-header [translucent]="true">
+<ion-header class="ion-no-border">
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title class="page-title">INICIO</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" class="avatar-btn" routerLink="/perfil" routerDirection="forward">
+        <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="home-content">
+  <ion-spinner *ngIf="isLoading" class="page-spinner"></ion-spinner>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <ion-list *ngIf="errorMessage" lines="none">
+    <ion-item color="danger">
+      <ion-label>{{ errorMessage }}</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-list *ngIf="!isLoading && !errorMessage && genreSections.length === 0" lines="none">
+    <ion-item>
+      <ion-label>{{ emptyStateMessage }}</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-grid
+    *ngFor="let section of genreSections"
+    class="section-grid"
+  >
+    <ion-row class="section-row">
+      <ion-col size="12" class="section-label-col">
+        <ion-list-header>
+          <ion-label class="section-title">{{ section.genre }}</ion-label>
+        </ion-list-header>
+      </ion-col>
+
+      <ion-col size="12" class="books-col">
+        <app-books-grid
+          [books]="section.books"
+          [button]="true"
+          layout="scroll"
+          (bookClick)="onBookClick($event)"
+        ></app-books-grid>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button class="add-fab" routerLink="/search" routerDirection="forward">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>
+
+<ion-footer class="ion-no-border">
+  <ion-tab-bar class="bottom-tab-bar">
+    <ion-tab-button tab="home" class="tab-button tab-button--active" routerLink="/home" routerDirection="root">
+      <ion-icon name="home"></ion-icon>
+      <ion-label>Inicio</ion-label>
+    </ion-tab-button>
+    <ion-tab-button tab="library" class="tab-button" routerLink="/library" routerDirection="root">
+      <ion-icon name="book-outline"></ion-icon>
+      <ion-label>Biblioteca</ion-label>
+    </ion-tab-button>
+    <ion-tab-button tab="list" class="tab-button" routerLink="/collections" routerDirection="root">
+      <ion-icon name="list-outline"></ion-icon>
+      <ion-label>Listas</ion-label>
+    </ion-tab-button>
+    <ion-tab-button tab="search" class="tab-button" routerLink="/search" routerDirection="root">
+      <ion-icon name="search-outline"></ion-icon>
+      <ion-label>Buscar</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-footer>

@@ -1,0 +1,146 @@
+<ion-content [fullscreen]="true" class="cadastro-content">
+
+  <!-- Butterfly background decorations -->
+  <ion-img class="butterfly butterfly-1" src="assets/images/butterfly.svg"></ion-img>
+  <ion-img class="butterfly butterfly-2" src="assets/images/butterfly.svg"></ion-img>
+  <ion-img class="butterfly butterfly-3" src="assets/images/butterfly.svg"></ion-img>
+  <ion-img class="butterfly butterfly-4" src="assets/images/butterfly.svg"></ion-img>
+  <ion-img class="butterfly butterfly-5" src="assets/images/butterfly.svg"></ion-img>
+  <ion-img class="butterfly butterfly-6" src="assets/images/butterfly.svg"></ion-img>
+  <ion-img class="crane crane-1" src="assets/images/crane.svg"></ion-img>
+
+  <ion-grid class="cadastro-grid" fixed>
+    <ion-row class="ion-justify-content-center ion-align-items-center cadastro-row">
+      <ion-col size="12" size-sm="10" size-md="8" size-lg="6">
+
+        <ion-card class="cadastro-card">
+          <ion-card-content>
+
+            <ion-text class="card-title">
+              <h1>Cadastro</h1>
+            </ion-text>
+
+            <ion-text *ngIf="errorMessage" color="danger" class="form-error">
+              <p>{{ errorMessage }}</p>
+            </ion-text>
+
+            <!-- Nome Field -->
+            <ion-row class="label-row">
+              <ion-col>
+                <ion-label class="field-label">Nome</ion-label>
+              </ion-col>
+              <ion-col class="ion-text-end">
+                <ion-label class="required-label">Obrigatório</ion-label>
+              </ion-col>
+            </ion-row>
+
+            <ion-item class="form-item" [class.item-valid]="nomeValid">
+              <ion-input
+                type="text"
+                placeholder="Nome Completo"
+                [(ngModel)]="nome"
+                (ionInput)="validateNome()"
+                class="form-input">
+              </ion-input>
+              <ion-icon *ngIf="nomeValid" name="checkmark-circle" color="success" slot="end" class="validation-icon"></ion-icon>
+            </ion-item>
+
+            <!-- Email Field -->
+            <ion-row class="label-row">
+              <ion-col>
+                <ion-label class="field-label">Email</ion-label>
+              </ion-col>
+              <ion-col class="ion-text-end">
+                <ion-label class="required-label">Obrigatório</ion-label>
+              </ion-col>
+            </ion-row>
+
+            <ion-item class="form-item" [class.item-valid]="emailValid">
+              <ion-input
+                type="email"
+                placeholder="hola@soytian.tech"
+                [(ngModel)]="email"
+                (ionInput)="validateEmail()"
+                class="form-input">
+              </ion-input>
+              <ion-icon *ngIf="emailValid" name="checkmark-circle" color="success" slot="end" class="validation-icon"></ion-icon>
+            </ion-item>
+
+            <!-- Senha Field -->
+            <ion-row class="label-row">
+              <ion-col>
+                <ion-label class="field-label">Senha</ion-label>
+              </ion-col>
+              <ion-col class="ion-text-end">
+                <ion-label class="required-label">Obrigatório</ion-label>
+              </ion-col>
+            </ion-row>
+
+            <ion-item class="form-item">
+              <ion-input
+                [type]="showPassword ? 'text' : 'password'"
+                placeholder="Senha"
+                [(ngModel)]="password"
+                (ionInput)="validatePasswords()"
+                class="form-input">
+              </ion-input>
+              <ion-button fill="clear" slot="end" (click)="togglePassword()" class="eye-btn">
+                <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'" color="medium"></ion-icon>
+              </ion-button>
+            </ion-item>
+
+            <ion-row>
+              <ion-col>
+                <ion-text class="forgot-text">
+                  <p>Esqueceu Sua Senha</p>
+                </ion-text>
+              </ion-col>
+            </ion-row>
+
+            <!-- Confirmar Senha Field -->
+            <ion-row class="label-row">
+              <ion-col>
+                <ion-label class="field-label">Senha</ion-label>
+              </ion-col>
+              <ion-col class="ion-text-end">
+                <ion-label class="required-label">Obrigatório</ion-label>
+              </ion-col>
+            </ion-row>
+
+            <ion-item class="form-item" [class.item-error]="confirmPasswordError">
+              <ion-input
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                placeholder="Senha"
+                [(ngModel)]="confirmPassword"
+                (ionInput)="validatePasswords()"
+                class="form-input">
+              </ion-input>
+              <ion-button fill="clear" slot="end" (click)="toggleConfirmPassword()" class="eye-btn">
+                <ion-icon [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'" color="medium"></ion-icon>
+              </ion-button>
+            </ion-item>
+
+            <ion-row>
+              <ion-col>
+                <ion-text class="forgot-text">
+                  <p>Esqueceu Sua Senha</p>
+                </ion-text>
+              </ion-col>
+            </ion-row>
+
+            <!-- Continue Button -->
+            <ion-button
+              expand="block"
+              class="continue-btn"
+              (click)="onContinue()">
+              Continue
+            </ion-button>
+
+          </ion-card-content>
+        </ion-card>
+
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

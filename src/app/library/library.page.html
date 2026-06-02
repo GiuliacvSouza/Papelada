@@ -1,0 +1,74 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title class="page-title">Minhas Leituras</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="avatar-btn" fill="clear" routerLink="/perfil" routerDirection="forward">
+        <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <ion-toolbar class="segment-toolbar">
+    <ion-segment
+      [(ngModel)]="selectedSegment"
+      (ionChange)="onSegmentChange($event)"
+      scrollable="true"
+      class="custom-segment"
+    >
+      <ion-segment-button value="concluidas">
+        <ion-label>Concluidas</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="pendentes">
+        <ion-label>Pendentes</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="interrompidas">
+        <ion-label>Interrompidas</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="ativas">
+        <ion-label>Ativas</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-text *ngIf="filteredBooks.length === 0" class="state-text">
+    <p>Nenhum livro nesta lista ainda.</p>
+  </ion-text>
+
+  <app-books-grid
+    [books]="filteredBooks"
+    [button]="true"
+    (bookClick)="onBookClick($event)"
+  ></app-books-grid>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button class="add-fab" routerLink="/search" routerDirection="forward">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <ion-tab-bar class="bottom-tab-bar">
+    <ion-tab-button tab="home" class="tab-button" routerLink="/home" routerDirection="root">
+      <ion-icon name="home-outline"></ion-icon>
+      <ion-label>Inicio</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="library" class="tab-button tab-button--active" routerLink="/library" routerDirection="root">
+      <ion-icon name="book"></ion-icon>
+      <ion-label>Biblioteca</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="list" class="tab-button" routerLink="/collections" routerDirection="root">
+      <ion-icon name="list-outline"></ion-icon>
+      <ion-label>Listas</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="search" class="tab-button" routerLink="/search" routerDirection="root">
+      <ion-icon name="search-outline"></ion-icon>
+      <ion-label>Buscar</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-footer>

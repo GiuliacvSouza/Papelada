@@ -1,27 +1,30 @@
-#container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+.section-grid {
+  padding: 0;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
-}
-
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
+.section-row {
   margin: 0;
+  padding-top: 32px;
+
+  &--last {
+    padding-bottom: 32px;
+  }
 }
 
-#container a {
-  text-decoration: none;
+.section-label-col {
+  padding: 0 var(--app-page-x);
+}
+
+.section-title {
+  color: var(--app-title);
+  display: block;
+  font: 700 18px/1.2 var(--app-font-display);
+  letter-spacing: 0.04em;
+}
+
+ion-list-header {
+  --background: transparent;
+  --padding-end: 0;
+  --padding-start: 0;
+  min-height: auto;
 }
