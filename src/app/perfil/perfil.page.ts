@@ -182,19 +182,22 @@ export class PerfilPage implements OnInit {
   /**
    * Ponto de extensao para futuras preferencias de notificacoes.
    */
-  onNotifications(): void {
+  async onNotifications(): Promise<void> {
+    await this.presentToast('Notificações — funcionalidade em desenvolvimento.');
   }
 
   /**
    * Ponto de extensao para futura pagina de termos.
    */
-  onTerms(): void {
+  async onTerms(): Promise<void> {
+    await this.presentToast('Termos e condições — funcionalidade em desenvolvimento.');
   }
 
   /**
    * Ponto de extensao para futuro fluxo de suporte.
    */
-  onSupport(): void {
+  async onSupport(): Promise<void> {
+    await this.presentToast('Suporte — funcionalidade em desenvolvimento.');
   }
 
   /**
