@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AlertController } from '@ionic/angular';
 
@@ -8,9 +9,10 @@ import { LibraryDataService } from '../shared/services/library-data.service';
  * Pagina responsavel pela autenticacao do utilizador.
  *
  * Funcionalidades:
- * - Validacao simples de email
+ * - Validacao com Reactive Forms
  * - Inicio de sessao local
  * - Navegacao para cadastro
+ * - Recuperacao de senha
  */
 @Component({
   selector: 'app-login',
@@ -18,25 +20,26 @@ import { LibraryDataService } from '../shared/services/library-data.service';
   templateUrl: './login.page.html',
   styleUrls: ['./login.page.scss'],
 })
-export class LoginPage {
-  email = '';
-  password = '';
-  emailValid = false;
+export class LoginPage implements OnInit {
+  loginForm!: FormGroup;
   showPassword = false;
   errorMessage = '';
 
   constructor(
     private readonly alertController: AlertController,
-    private router: Router,
-    private libraryDataService: LibraryDataService,
+    private readonly formBuilder: FormBuilder,
+    private readonly router: Router,
+    private readonly libraryDataService: LibraryDataService,
   ) {}
 
   /**
-   * Valida o formato do email informado.
+   * Inicializa o formulario reativo com validacoes.
    */
-  validateEmail(): void {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    this.emailValid = emailRegex.test(this.email);
+  ngOnInit(): void {
+    this.loginForm = this.formBuilder.group({
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(3)]],
+    });
   }
 
   /**
@@ -103,31 +106,31 @@ export class LoginPage {
   }
 
   /**
-   * Valida o formulario e inicia sessao quando as credenciais sao aceites.
+   * Navega para o cadastro de novo utilizador.
+   */
+  goToCadastro(): void {
+    this.router.navigate(['/cadastro']);
+  }
+
+  /**
+   * Autentica o utilizador com os valores do formulario reativo.
    */
   onContinue(): void {
-    this.validateEmail();
+    this.errorMessage = '';
 
-    if (!this.emailValid || !this.password) {
-      this.errorMessage = 'Preencha todos os campos.';
+    if (this.loginForm.invalid) {
+      this.errorMessage = 'Preencha todos os campos corretamente.';
       return;
     }
 
-    const result = this.libraryDataService.login(this.email, this.password);
+    const { email, password } = this.loginForm.value;
+    const result = this.libraryDataService.login(email, password);
 
     if (!result.success) {
       this.errorMessage = result.message || 'Nao foi possivel entrar.';
       return;
     }
 
-    this.errorMessage = '';
     this.router.navigate(['/home']);
-  }
-
-  /**
-   * Navega para o cadastro de novo utilizador.
-   */
-  goToCadastro(): void {
-    this.router.navigate(['/cadastro']);
   }
 }

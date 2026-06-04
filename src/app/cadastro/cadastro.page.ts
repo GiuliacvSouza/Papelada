@@ -1,14 +1,36 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 
 import { LibraryDataService } from '../shared/services/library-data.service';
 
 /**
+ * Validador customizado para verificar correspondencia de senhas.
+ */
+function passwordMatchValidator(): ValidatorFn {
+  return (formGroup: AbstractControl): ValidationErrors | null => {
+    if (!(formGroup instanceof FormGroup)) {
+      return null;
+    }
+
+    const password = formGroup.get('password')?.value;
+    const confirmPassword = formGroup.get('confirmPassword')?.value;
+
+    if (!password || !confirmPassword) {
+      return null;
+    }
+
+    return password === confirmPassword ? null : { passwordMismatch: true };
+  };
+}
+
+/**
  * Pagina responsavel pelo cadastro de novos utilizadores.
  *
  * Funcionalidades:
+ * - Validacao com Reactive Forms
+ * - Verificacao de correspondencia de senhas
  * - Validacao de nome, email e senha
- * - Confirmacao de senha
  * - Criacao de conta local
  */
 @Component({
@@ -17,52 +39,38 @@ import { LibraryDataService } from '../shared/services/library-data.service';
   templateUrl: './cadastro.page.html',
   styleUrls: ['./cadastro.page.scss'],
 })
-export class CadastroPage {
-  nome = '';
-  email = '';
-  password = '';
-  confirmPassword = '';
-
-  nomeValid = false;
-  emailValid = false;
+export class CadastroPage implements OnInit {
+  cadastroForm!: FormGroup;
   showPassword = false;
   showConfirmPassword = false;
-  confirmPasswordError = false;
   errorMessage = '';
 
   constructor(
-    private router: Router,
-    private libraryDataService: LibraryDataService,
+    private readonly formBuilder: FormBuilder,
+    private readonly router: Router,
+    private readonly libraryDataService: LibraryDataService,
   ) {}
+
+  /**
+   * Inicializa o formulario reativo com validacoes.
+   */
+  ngOnInit(): void {
+    this.cadastroForm = this.formBuilder.group(
+      {
+        nome: ['', [Validators.required, Validators.minLength(3)]],
+        email: ['', [Validators.required, Validators.email]],
+        password: ['', [Validators.required, Validators.minLength(3)]],
+        confirmPassword: ['', [Validators.required, Validators.minLength(3)]],
+      },
+      { validators: passwordMatchValidator() }
+    );
+  }
 
   /**
    * Volta para a pagina de login.
    */
   goBack(): void {
     this.router.navigate(['/login']);
-  }
-
-  /**
-   * Valida o nome minimo exigido no formulario.
-   */
-  validateNome(): void {
-    this.nomeValid = this.nome.trim().length >= 3;
-  }
-
-  /**
-   * Valida o formato do email informado.
-   */
-  validateEmail(): void {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    this.emailValid = emailRegex.test(this.email);
-  }
-
-  /**
-   * Verifica se a senha de confirmacao diverge da senha principal.
-   */
-  validatePasswords(): void {
-    this.confirmPasswordError =
-      this.confirmPassword.length > 0 && this.password !== this.confirmPassword;
   }
 
   /**
@@ -80,27 +88,25 @@ export class CadastroPage {
   }
 
   /**
-   * Valida o formulario, cria a conta e navega para a home quando aceite.
+   * Cria a conta com os valores do formulario reativo.
    */
   onContinue(): void {
-    this.validateNome();
-    this.validateEmail();
-    this.validatePasswords();
+    this.errorMessage = '';
 
-    if (!this.nomeValid || !this.emailValid || !this.password || this.confirmPasswordError) {
-      this.errorMessage = 'Preencha todos os campos corretamente.';
+    if (this.cadastroForm.invalid) {
+      if (this.cadastroForm.hasError('passwordMismatch')) {
+        this.errorMessage = 'As senhas nao coincidem.';
+      } else {
+        this.errorMessage = 'Preencha todos os campos corretamente.';
+      }
       return;
     }
 
-    if (this.password !== this.confirmPassword) {
-      this.errorMessage = 'As senhas nao coincidem.';
-      return;
-    }
-
+    const { nome, email, password } = this.cadastroForm.value;
     const result = this.libraryDataService.registerUser({
-      name: this.nome.trim(),
-      email: this.email.trim(),
-      password: this.password,
+      name: nome.trim(),
+      email: email.trim(),
+      password,
     });
 
     if (!result.success) {
@@ -108,7 +114,6 @@ export class CadastroPage {
       return;
     }
 
-    this.errorMessage = '';
     this.router.navigate(['/home']);
   }
 }
