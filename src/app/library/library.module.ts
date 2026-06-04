@@ -5,7 +5,7 @@ import { IonicModule } from '@ionic/angular';
 
 import { LibraryPage } from './library.page';
 import { LibraryPageRoutingModule } from './library-routing.module';
-import { SharedModule } from '../shared/shared-module';
+import { SharedModule } from '../shared/shared.module';
 
 @NgModule({
   imports: [

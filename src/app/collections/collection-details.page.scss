@@ -1,0 +1,133 @@
+.collection-content--editing {
+  --padding-bottom: 146px;
+}
+
+.collection-header {
+  padding: 8px var(--app-page-x) 14px;
+}
+
+.collection-title-row {
+  align-items: flex-start;
+  display: flex;
+  gap: 10px;
+}
+
+.collection-title-copy {
+  min-width: 0;
+}
+
+.collection-title {
+  color: var(--app-title);
+  display: block;
+  font: 700 22px/1.25 var(--app-font-body);
+  margin-bottom: 5px;
+}
+
+.collection-description {
+  color: #9a9a9a;
+  display: block;
+  font: 400 12px/1.35 var(--app-font-body);
+
+  p {
+    margin: 0 0 7px;
+  }
+}
+
+.collection-count {
+  color: var(--app-title);
+  display: block;
+  font: 700 12px/1.2 var(--app-font-body);
+
+  p {
+    margin: 0;
+  }
+}
+
+.title-edit-btn {
+  --border-radius: 50%;
+  --color: var(--app-title);
+  --padding-end: 0;
+  --padding-start: 0;
+  flex-shrink: 0;
+  height: 42px;
+  margin: 0;
+  width: 42px;
+
+  ion-icon {
+    font-size: 22px;
+  }
+}
+
+.title-edit-btn--active {
+  --background: #c4b59d;
+  --color: #1a1a1a;
+}
+
+.collection-edit-panel {
+  background: #e7e0d6;
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -8px 24px rgba(76, 63, 44, 0.12);
+  bottom: 0;
+  left: 0;
+  padding: 10px var(--app-page-x) calc(12px + env(safe-area-inset-bottom));
+  position: fixed;
+  right: 0;
+  z-index: 10;
+}
+
+.selection-count {
+  color: #6f5731;
+  font: 700 12px/1.2 var(--app-font-body);
+  padding: 0 2px 8px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.collection-edit-actions {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.collection-edit-action {
+  align-items: center;
+  background: rgba(255, 252, 246, 0.46);
+  border: 0;
+  border-radius: var(--app-action-radius);
+  color: #6f5731;
+  display: flex;
+  font: 700 12px/1 var(--app-font-body);
+  gap: 6px;
+  justify-content: center;
+  min-height: 42px;
+  min-width: 0;
+  padding: 0 9px;
+  white-space: nowrap;
+
+  ion-icon {
+    background: #80693d;
+    border-radius: 50%;
+    color: #ffffff;
+    flex: 0 0 auto;
+    font-size: 18px;
+    height: 28px;
+    padding: 5px;
+    width: 28px;
+  }
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &:disabled {
+    color: #b6a88e;
+    opacity: 0.72;
+
+    ion-icon {
+      background: #c1b397;
+    }
+  }
+}

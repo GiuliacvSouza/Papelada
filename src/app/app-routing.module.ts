@@ -3,6 +3,9 @@ import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 
 import { authGuard } from './shared/guards/auth.guard';
 
+/**
+ * Rotas principais da aplicacao com carregamento lazy por pagina.
+ */
 const routes: Routes = [
   {
     path: '',
@@ -67,4 +70,4 @@ const routes: Routes = [
   ],
   exports: [RouterModule]
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

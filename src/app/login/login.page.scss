@@ -93,19 +93,19 @@ ion-card.login-card {
 ion-item.form-item {
   --background: #f8f8f8;
   --border-color: #e0e0e0;
-  --border-radius: 8px;
+  --border-radius: var(--app-radius-md);
   --border-width: 1px;
   --inner-padding-end: 8px;
   --padding-start: 12px;
   --highlight-color-focused: #1a1a1a;
   --highlight-height: 2px;
   border: 1px solid #e0e0e0;
-  border-radius: 8px;
+  border-radius: var(--app-radius-md);
   margin-bottom: 0;
 
   &.item-valid {
-    --border-color: #2dd36f;
-    border-color: #2dd36f;
+    --border-color: var(--app-warm);
+    border-color: var(--app-warm);
   }
 }
 
@@ -136,13 +136,7 @@ ion-input.form-input {
 
 // --- Continue button ---
 ion-button.continue-btn {
-  --background: #1a1a1a;
-  --background-activated: #333;
-  --border-radius: 8px;
-  --color: #ffffff;
   font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
   height: 48px;
   margin-top: 4px;
 }

@@ -14,11 +14,19 @@ import {
   switchMap,
 } from 'rxjs';
 
-import { BookCardData } from '../shared/components/book-card/book-card.component';
-import { RankedAppBook } from '../shared/models/book.model';
+import { BookCardData } from '../shared/interfaces/book.interfaces';
+import { RankedAppBook } from '../shared/interfaces/book.interfaces';
 import { GoogleBooksService } from '../shared/services/google-books.service';
 import { LibraryDataService } from '../shared/services/library-data.service';
 
+/**
+ * Pagina responsavel pela pesquisa de livros.
+ *
+ * Funcionalidades:
+ * - Pesquisa por termo com debounce
+ * - Exibicao de livros populares quando a pesquisa esta vazia
+ * - Ranking local dos resultados
+ */
 @Component({
   selector: 'app-search',
   standalone: false,
@@ -37,6 +45,9 @@ export class SearchPage implements OnInit {
   private readonly router = inject(Router);
   private readonly searchTerms = new Subject<string>();
 
+  /**
+   * Configura o fluxo de pesquisa e evita chamadas repetidas durante a digitacao.
+   */
   ngOnInit(): void {
     this.searchTerms
       .pipe(
@@ -53,6 +64,9 @@ export class SearchPage implements OnInit {
       });
   }
 
+  /**
+   * Envia alteracoes do ion-searchbar para o fluxo de pesquisa.
+   */
   onSearchChange(event: Event): void {
     const searchEvent = event as CustomEvent<{
       value?: string | null;
@@ -61,6 +75,9 @@ export class SearchPage implements OnInit {
     this.searchTerms.next(searchEvent.detail.value?.trim() || '');
   }
 
+  /**
+   * Navega para o detalhe do livro selecionado.
+   */
   onBookClick(book: BookCardData): void {
     if (book.id) {
       this.router.navigate([
@@ -70,6 +87,9 @@ export class SearchPage implements OnInit {
     }
   }
 
+  /**
+   * Carrega livros pelo termo atual e atualiza os estados da pagina.
+   */
   private loadBooks(query: string): Observable<RankedAppBook[]> {
     const trimmedQuery = query.trim();
 

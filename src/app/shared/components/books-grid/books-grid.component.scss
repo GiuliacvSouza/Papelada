@@ -18,8 +18,52 @@
   }
 
   ion-col {
+    display: flex;
     padding: 0 5px;
+
+    app-book-card {
+      --book-cover-height: var(--books-grid-card-cover-height, clamp(150px, 42vw, 184px));
+      --book-info-height: var(--books-grid-card-info-height, 72px);
+      display: block;
+      width: 100%;
+    }
   }
+}
+
+.books-grid__col--selectable {
+  cursor: pointer;
+}
+
+.books-grid__item {
+  --background: transparent;
+  --inner-padding-end: 0;
+  --min-height: auto;
+  --padding-end: 0;
+  --padding-start: 0;
+  overflow: visible;
+  position: relative;
+
+  app-book-card {
+    display: block;
+    width: 100%;
+  }
+}
+
+.books-grid__checkbox {
+  --background: var(--app-surface);
+  --border-color: var(--app-warm);
+  --border-color-checked: var(--app-warm);
+  --checkbox-background-checked: var(--app-warm);
+  left: 8px;
+  margin: 0;
+  position: absolute;
+  top: 8px;
+  z-index: 2;
+}
+
+.books-grid__col--selected app-book-card {
+  outline: 2px solid var(--app-warm);
+  outline-offset: 3px;
 }
 
 .books-grid--scroll {
@@ -43,8 +87,8 @@
   }
 
   ion-col {
-    flex: 0 0 33.3333%;
-    max-width: 33.3333%;
+    flex: 0 0 var(--books-grid-scroll-item-width, 33.3333%);
+    max-width: var(--books-grid-scroll-item-width, 33.3333%);
     scroll-snap-align: start;
   }
 }

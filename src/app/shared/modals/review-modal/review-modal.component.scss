@@ -1,0 +1,108 @@
+.review-modal-content {
+  --padding-bottom: 12px;
+}
+
+.field-label {
+  color: var(--app-title);
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.comment-item {
+  --background: transparent;
+  --padding-start: 0;
+}
+
+.photo-count {
+  color: var(--app-muted);
+  font-size: 12px;
+}
+
+.recommended-books-list {
+  background: transparent;
+  padding: 0;
+}
+
+.recommended-book-item {
+  --background: var(--app-surface);
+  --border-radius: var(--app-radius-md);
+  margin-bottom: 8px;
+
+  ion-thumbnail {
+    --border-radius: 6px;
+    height: 64px;
+    width: 44px;
+  }
+
+  h2 {
+    color: var(--app-title);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  p {
+    color: var(--app-muted);
+    font-size: 12px;
+  }
+}
+
+ion-button[fill="outline"] {
+  --background: transparent;
+  --border-color: var(--app-action-outline);
+  --border-radius: var(--app-action-radius);
+  --box-shadow: none;
+  --color: var(--app-action-outline-text);
+  font-weight: 700;
+}
+
+ion-footer {
+  ion-button:not([fill="clear"]) {
+    --background: var(--app-action-bg);
+    --background-activated: var(--app-action-bg-active);
+    --border-radius: var(--app-action-radius);
+    --box-shadow: none;
+    --color: var(--app-action-text);
+  }
+
+  ion-button[fill="clear"] {
+    --color: var(--app-action-outline-text);
+  }
+}
+
+.photo-grid {
+  margin-top: 8px;
+}
+
+.photo-card {
+  border-radius: 8px;
+  height: 96px;
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+
+  ion-img {
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+}
+
+.remove-photo-btn {
+  --color: var(--app-surface);
+  --padding-end: 0;
+  --padding-start: 0;
+  height: 32px;
+  margin: 0;
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  width: 32px;
+
+  ion-icon {
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+    font-size: 24px;
+  }
+}

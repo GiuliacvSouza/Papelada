@@ -9,6 +9,7 @@ ion-header ion-toolbar:first-of-type {
   --icon-font-size: 20px;
 }
 
+// ── Cabeçalho do perfil ──────────────────────
 .profile-header {
   padding: 8px 16px 24px;
   text-align: center;
@@ -24,7 +25,7 @@ ion-header ion-toolbar:first-of-type {
 
 .profile-avatar {
   align-items: center;
-  background: #e8e0f5;
+  background: var(--app-avatar-bg);
   border-radius: 50%;
   display: flex;
   height: 96px;
@@ -33,7 +34,7 @@ ion-header ion-toolbar:first-of-type {
   width: 96px;
 
   .avatar-icon {
-    color: #6b4eaf;
+    color: var(--app-warm);
     font-size: 52px;
   }
 }
@@ -46,16 +47,15 @@ ion-header ion-toolbar:first-of-type {
 }
 
 .profile-bio {
-  color: #6b6b6b;
+  color: var(--app-muted);
   display: block;
   font: italic 400 13px/1.5 Georgia, serif;
   text-align: center;
 }
 
+// ── Card de configurações ───────────────────
 .settings-card {
   --background: var(--app-surface);
-  border-radius: 14px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
   margin: 0 16px 16px;
 
   ion-card-header {
@@ -64,7 +64,7 @@ ion-header ion-toolbar:first-of-type {
 
   .card-section-title {
     color: var(--app-title);
-    font: 700 16px/1 system-ui, sans-serif;
+    font: 700 16px/1 var(--app-font-body), sans-serif;
   }
 
   ion-card-content {
@@ -78,8 +78,8 @@ ion-header ion-toolbar:first-of-type {
 
   ion-item {
     --background: transparent;
-    --border-color: #e8e5de;
-    --detail-icon-color: #6b6b6b;
+    --border-color: var(--app-border);
+    --detail-icon-color: var(--app-muted);
     --detail-icon-font-size: 16px;
     --inner-padding-end: 8px;
     --min-height: 52px;
@@ -88,13 +88,41 @@ ion-header ion-toolbar:first-of-type {
 
     ion-label {
       color: var(--app-text);
-      font: 400 14px/1 system-ui, sans-serif;
+      font: 400 14px/1 var(--app-font-body), sans-serif;
     }
 
     .item-icon {
-      color: #6b6b6b;
+      color: var(--app-muted);
       font-size: 20px;
       margin-inline-end: 12px;
     }
+  }
+}
+
+ion-chip {
+  --background: var(--app-surface);
+  --color: var(--app-action-outline-text);
+  border: 1px solid var(--app-action-outline);
+  border-radius: var(--app-action-radius);
+  font-weight: 600;
+}
+
+.genre-chip--selected {
+  --background: var(--app-action-bg);
+  --color: var(--app-action-text);
+  border-color: var(--app-action-bg);
+}
+
+ion-footer {
+  ion-button:not([fill="clear"]) {
+    --background: var(--app-action-bg);
+    --background-activated: var(--app-action-bg-active);
+    --border-radius: var(--app-action-radius);
+    --box-shadow: none;
+    --color: var(--app-action-text);
+  }
+
+  ion-button[fill="clear"] {
+    --color: var(--app-action-outline-text);
   }
 }

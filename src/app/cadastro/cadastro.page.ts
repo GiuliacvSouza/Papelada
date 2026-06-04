@@ -3,6 +3,14 @@ import { Router } from '@angular/router';
 
 import { LibraryDataService } from '../shared/services/library-data.service';
 
+/**
+ * Pagina responsavel pelo cadastro de novos utilizadores.
+ *
+ * Funcionalidades:
+ * - Validacao de nome, email e senha
+ * - Confirmacao de senha
+ * - Criacao de conta local
+ */
 @Component({
   selector: 'app-cadastro',
   standalone: false,
@@ -27,28 +35,53 @@ export class CadastroPage {
     private libraryDataService: LibraryDataService,
   ) {}
 
+  /**
+   * Volta para a pagina de login.
+   */
+  goBack(): void {
+    this.router.navigate(['/login']);
+  }
+
+  /**
+   * Valida o nome minimo exigido no formulario.
+   */
   validateNome(): void {
     this.nomeValid = this.nome.trim().length >= 3;
   }
 
+  /**
+   * Valida o formato do email informado.
+   */
   validateEmail(): void {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     this.emailValid = emailRegex.test(this.email);
   }
 
+  /**
+   * Verifica se a senha de confirmacao diverge da senha principal.
+   */
   validatePasswords(): void {
     this.confirmPasswordError =
       this.confirmPassword.length > 0 && this.password !== this.confirmPassword;
   }
 
+  /**
+   * Alterna a visibilidade da senha principal.
+   */
   togglePassword(): void {
     this.showPassword = !this.showPassword;
   }
 
+  /**
+   * Alterna a visibilidade da senha de confirmacao.
+   */
   toggleConfirmPassword(): void {
     this.showConfirmPassword = !this.showConfirmPassword;
   }
 
+  /**
+   * Valida o formulario, cria a conta e navega para a home quando aceite.
+   */
   onContinue(): void {
     this.validateNome();
     this.validateEmail();

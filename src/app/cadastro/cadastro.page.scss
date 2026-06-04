@@ -47,9 +47,9 @@ ion-img.crane {
 // --- Card ---
 ion-card.cadastro-card {
   margin: 32px 16px;
-  border-radius: 16px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
-  background: #ffffff;
+  border-radius: var(--app-radius-lg);
+  box-shadow: var(--app-shadow-lg);
+  background: var(--app-surface);
   position: relative;
   z-index: 1;
 
@@ -59,11 +59,32 @@ ion-card.cadastro-card {
 }
 
 // --- Title ---
+.card-header {
+  align-items: center;
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+.back-btn {
+  --color: var(--app-title);
+  --padding-end: 4px;
+  --padding-start: 0;
+  flex-shrink: 0;
+  height: 36px;
+  margin: 0;
+  width: 36px;
+
+  ion-icon {
+    font-size: 22px;
+  }
+}
+
 .card-title h1 {
   font-size: 26px;
   font-weight: 700;
-  color: #1a1a1a;
-  margin: 0 0 20px 0;
+  color: var(--app-title);
+  margin: 0;
   font-family: 'Georgia', serif;
 }
 
@@ -81,48 +102,15 @@ ion-card.cadastro-card {
 .field-label {
   font-size: 14px;
   font-weight: 500;
-  color: #1a1a1a;
+  color: var(--app-title);
 }
 
 .required-label {
   font-size: 12px;
-  color: #999;
+  color: var(--app-muted);
 }
 
-// --- Form items ---
-ion-item.form-item {
-  --background: #f8f8f8;
-  --border-color: #e0e0e0;
-  --border-radius: 8px;
-  --border-width: 1px;
-  --inner-padding-end: 8px;
-  --padding-start: 12px;
-  --highlight-color-focused: #1a1a1a;
-  --highlight-height: 2px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  margin-bottom: 0;
-
-  &.item-valid {
-    --border-color: #2dd36f;
-    border-color: #2dd36f;
-  }
-
-  &.item-error {
-    --border-color: #eb445a;
-    border-color: #eb445a;
-  }
-}
-
-ion-input.form-input {
-  --color: #1a1a1a;
-  --placeholder-color: #b0b0b0;
-  font-size: 14px;
-}
-
-.validation-icon {
-  font-size: 20px;
-}
+// --- form-item: herda o padrão global de ion-item.form-item ---
 
 // --- Eye button ---
 .eye-btn {
@@ -134,19 +122,13 @@ ion-input.form-input {
 // --- Forgot password hint ---
 .forgot-text p {
   font-size: 12px;
-  color: #888;
+  color: var(--app-muted);
   margin: 6px 0 4px;
 }
 
-// --- Continue button ---
+// --- Continue button: herda o padrão global de ion-button ---
 ion-button.continue-btn {
-  --background: #1a1a1a;
-  --background-activated: #333;
-  --border-radius: 8px;
-  --color: #ffffff;
   font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
   height: 48px;
   margin-top: 8px;
 }

@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { AlertController, ToastController } from '@ionic/angular';
 import { catchError, finalize, of } from 'rxjs';
 
-import { normalizeSearchText } from '../shared/models/book.model';
+import { normalizeSearchText } from '../shared/utils/book.utils';
 import {
   LibraryDataService,
   UserProfile,
@@ -12,6 +12,14 @@ import {
 import { GoogleBooksService } from '../shared/services/google-books.service';
 import { UserPreferencesService } from '../shared/services/user-preferences.service';
 
+/**
+ * Pagina responsavel pelo perfil e preferencias do utilizador.
+ *
+ * Funcionalidades:
+ * - Edicao de nome, email, bio e senha exibida
+ * - Escolha de generos preferidos
+ * - Termino de sessao
+ */
 @Component({
   selector: 'app-perfil',
   standalone: false,
@@ -44,6 +52,9 @@ export class PerfilPage implements OnInit {
   private readonly toastController = inject(ToastController);
   private readonly userPreferencesService = inject(UserPreferencesService);
 
+  /**
+   * Filtra os generos disponiveis pelo texto pesquisado no modal.
+   */
   get filteredGenres(): string[] {
     const normalizedSearch = normalizeSearchText(this.genreSearch);
 
@@ -56,6 +67,9 @@ export class PerfilPage implements OnInit {
     );
   }
 
+  /**
+   * Mantem o perfil em memoria sincronizado com o servico local.
+   */
   ngOnInit(): void {
     this.libraryDataService
       .getProfile()
@@ -65,18 +79,30 @@ export class PerfilPage implements OnInit {
       });
   }
 
+  /**
+   * Abre a edicao do nome.
+   */
   async onEditName(): Promise<void> {
     await this.editTextField('Nome', 'name', this.user.name);
   }
 
+  /**
+   * Abre a edicao do email.
+   */
   async onEditEmail(): Promise<void> {
     await this.editTextField('Email', 'email', this.user.email);
   }
 
+  /**
+   * Abre a edicao da bio.
+   */
   async onEditBio(): Promise<void> {
     await this.editTextField('Bio', 'bio', this.user.bio, 'textarea');
   }
 
+  /**
+   * Abre o modal de generos e carrega as opcoes disponiveis.
+   */
   async onEditGenres(): Promise<void> {
     this.selectedGenres = [...this.user.favoriteGenres];
     this.genreSearch = '';
@@ -84,6 +110,9 @@ export class PerfilPage implements OnInit {
     this.loadAvailableGenres();
   }
 
+  /**
+   * Atualiza o texto de pesquisa de generos.
+   */
   onGenreSearchChange(event: Event): void {
     const searchEvent = event as CustomEvent<{
       value?: string | null;
@@ -92,10 +121,16 @@ export class PerfilPage implements OnInit {
     this.genreSearch = searchEvent.detail.value || '';
   }
 
+  /**
+   * Indica se um genero esta selecionado.
+   */
   isGenreSelected(genre: string): boolean {
     return this.selectedGenres.includes(genre);
   }
 
+  /**
+   * Alterna um genero respeitando o limite maximo configurado.
+   */
   async toggleGenre(genre: string): Promise<void> {
     if (this.isGenreSelected(genre)) {
       this.selectedGenres = this.selectedGenres.filter(item => item !== genre);
@@ -110,14 +145,23 @@ export class PerfilPage implements OnInit {
     this.selectedGenres = [...this.selectedGenres, genre];
   }
 
+  /**
+   * Fecha o modal de generos.
+   */
   closeGenreModal(): void {
     this.isGenreModalOpen = false;
   }
 
+  /**
+   * Sincroniza o estado quando o modal de generos e dispensado.
+   */
   onGenreModalDismiss(): void {
     this.isGenreModalOpen = false;
   }
 
+  /**
+   * Guarda os generos preferidos selecionados.
+   */
   async confirmPreferredGenres(): Promise<void> {
     if (this.selectedGenres.length < 1) {
       await this.presentToast('Selecione pelo menos 1 genero.');
@@ -128,27 +172,42 @@ export class PerfilPage implements OnInit {
     this.closeGenreModal();
   }
 
+  /**
+   * Abre a edicao da mascara de senha exibida no perfil.
+   */
   async onEditPassword(): Promise<void> {
     await this.editTextField('Senha', 'passwordMask', this.user.passwordMask);
   }
 
+  /**
+   * Ponto de extensao para futuras preferencias de notificacoes.
+   */
   onNotifications(): void {
-    console.log('Notifications');
   }
 
+  /**
+   * Ponto de extensao para futura pagina de termos.
+   */
   onTerms(): void {
-    console.log('Terms and conditions');
   }
 
+  /**
+   * Ponto de extensao para futuro fluxo de suporte.
+   */
   onSupport(): void {
-    console.log('Support');
   }
 
+  /**
+   * Termina a sessao e volta para o login.
+   */
   onLogout(): void {
     this.libraryDataService.logout();
     this.router.navigate(['/login']);
   }
 
+  /**
+   * Abre um alerta para editar um campo textual do perfil.
+   */
   private async editTextField(
     label: string,
     field: keyof Pick<UserProfile, 'name' | 'email' | 'bio' | 'passwordMask'>,
@@ -156,12 +215,16 @@ export class PerfilPage implements OnInit {
     type: 'text' | 'textarea' = 'text',
   ): Promise<void> {
     const alert = await this.alertController.create({
+      cssClass: 'paper-form-alert',
       header: label,
       inputs: [
         {
+          cssClass: type === 'textarea' ? 'paper-alert-textarea' : 'paper-alert-input',
           name: 'value',
+          placeholder: label,
           value,
           type,
+          attributes: type === 'textarea' ? { rows: 5 } : undefined,
         },
       ],
       buttons: [
@@ -183,6 +246,9 @@ export class PerfilPage implements OnInit {
     await alert.present();
   }
 
+  /**
+   * Carrega generos do servico e preserva os ja selecionados.
+   */
   private loadAvailableGenres(): void {
     this.isLoadingGenres = true;
     this.genresErrorMessage = '';
@@ -208,6 +274,9 @@ export class PerfilPage implements OnInit {
       });
   }
 
+  /**
+   * Apresenta uma mensagem curta no rodape da pagina.
+   */
   private async presentToast(message: string): Promise<void> {
     const toast = await this.toastController.create({
       message,

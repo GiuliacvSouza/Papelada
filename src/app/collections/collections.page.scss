@@ -6,25 +6,55 @@
 }
 
 .collection-group {
-  margin-bottom: 8px;
+  display: block;
+  margin-bottom: 14px;
 }
 
-.collection-divider {
-  --background: #eae7e0;
-  --color: var(--app-title);
+.collection-summary {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+  padding: 0 14px 10px 0;
+}
+
+.collection-ribbon {
+  --background: #c8bea9;
+  --color: #000000;
   --inner-padding-end: 0;
   --min-height: 44px;
-  --padding-end: var(--app-page-x);
+  --padding-end: 42px;
   --padding-start: var(--app-page-x);
-  border-bottom: none;
-  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%);
-  margin: 0 0 12px;
-  position: relative;
-  width: 70%;
+  border-bottom: 0;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 50%, 100% 100%, 0 100%);
+  cursor: pointer;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+}
 
-  .collection-name {
-    color: var(--app-title);
-    font: 500 15px/1 system-ui, sans-serif;
+.collection-name {
+  display: block;
+  font: 500 16px/1.2 var(--app-font-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.collection-actions {
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.collection-icon-btn {
+  --color: #6f5731;
+  --padding-end: 3px;
+  --padding-start: 3px;
+  height: 36px;
+  width: 34px;
+
+  ion-icon {
+    font-size: 24px;
   }
 }
 
@@ -36,23 +66,36 @@
   overflow: hidden;
 }
 
+.more-books-text {
+  color: var(--app-muted);
+  display: block;
+  font: 600 13px/1.2 var(--app-font-body);
+  padding: 0 var(--app-page-x) 4px;
+
+  p {
+    margin: 0;
+  }
+}
+
 .create-row {
-  padding: 24px 0 100px;
+  padding: 24px var(--app-page-x) 100px;
 }
 
 .create-btn {
-  --background: var(--app-fab);
-  --background-activated: var(--app-fab-active);
-  --background-hover: var(--app-fab-hover);
-  --border-radius: 50px;
+  --background: var(--app-action-bg);
+  --background-activated: var(--app-action-bg-active);
+  --background-hover: var(--app-action-bg-hover);
+  --border-radius: var(--app-action-radius);
   --box-shadow: none;
-  --color: var(--app-surface);
-  --padding-end: 32px;
-  --padding-start: 32px;
+  --color: var(--app-action-text);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  width: 100%;
   height: 48px;
 
   ion-label {
-    font: 500 15px/1 system-ui, sans-serif;
-    letter-spacing: 0.2px;
+    font: 700 14px/1 var(--app-font-body);
+    letter-spacing: 0.06em;
   }
 }

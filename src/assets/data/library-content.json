@@ -1,0 +1,21 @@
+{
+  "popularBooksQuery": "subject:fiction",
+  "genreSourceQueries": [
+    "subject:fiction",
+    "subject:juvenile fiction",
+    "subject:romance",
+    "subject:mystery",
+    "subject:fantasy",
+    "subject:biography"
+  ],
+  "fallbackGenres": [
+    "Fiction",
+    "Juvenile Fiction",
+    "Romance",
+    "Mystery",
+    "Fantasy",
+    "Biography",
+    "Science Fiction",
+    "History"
+  ]
+}

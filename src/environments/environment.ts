@@ -3,7 +3,8 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  googleApiKey: 'AIzaSyA1EyhuRlsRfmYajM17mF3dGtvh0nZtRyk'
 };
 
 /*

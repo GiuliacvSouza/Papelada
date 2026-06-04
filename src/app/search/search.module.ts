@@ -5,7 +5,7 @@ import { IonicModule } from '@ionic/angular';
 
 import { SearchPage } from './search.page';
 import { SearchPageRoutingModule } from './search-routing.module';
-import { SharedModule } from '../shared/shared-module';
+import { SharedModule } from '../shared/shared.module';
 
 @NgModule({
   imports: [

@@ -1,16 +1,18 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { NO_BOOK_COVER } from '../../models/book.model';
 
-export interface BookCardData {
-  id?: string | number;
-  title: string;
-  author: string;
-  thumbnail?: string;
-  coverUrl?: string;
-  image?: string;
-  cover?: string;
-}
+import { BookCardData } from '../../interfaces/book.interfaces';
+import { NO_BOOK_COVER } from '../../constants/app.constants';
 
+export type { BookCardData };
+
+/**
+ * Componente responsavel por exibir a capa, titulo e autor de um livro.
+ *
+ * Funcionalidades:
+ * - Suporte a dados por objeto ou propriedades individuais
+ * - Fallback de capa quando nao ha imagem
+ * - Emissao opcional de clique
+ */
 @Component({
   selector: 'app-book-card',
   standalone: false,
@@ -26,22 +28,40 @@ export class BookCardComponent {
 
   @Output() bookClick = new EventEmitter<BookCardData | undefined>();
 
+  /**
+   * Titulo exibido no card.
+   */
   get displayTitle(): string {
     return this.book?.title ?? this.title;
   }
 
+  /**
+   * Autor exibido no card.
+   */
   get displayAuthor(): string {
     return this.book?.author ?? this.author;
   }
 
+  /**
+   * Escolhe a melhor capa disponivel mantendo a ordem de fallback existente.
+   */
   get coverSrc(): string {
-    return this.coverUrl || this.book?.thumbnail || this.book?.coverUrl || this.book?.image || this.book?.cover || NO_BOOK_COVER;
+    return (
+      this.coverUrl ||
+      this.book?.thumbnail ||
+      this.book?.coverUrl ||
+      this.book?.image ||
+      this.book?.cover ||
+      NO_BOOK_COVER
+    );
   }
 
+  /**
+   * Emite o livro quando o card esta configurado como clicavel.
+   */
   onCardClick(): void {
     if (this.button) {
       this.bookClick.emit(this.book);
     }
   }
-
 }

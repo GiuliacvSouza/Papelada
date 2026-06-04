@@ -11,18 +11,41 @@
 
 <ion-content>
   <ion-list lines="none" class="collections-list">
-    <ion-item-group *ngFor="let collection of collections" class="collection-group">
-        <ion-item-divider class="collection-divider">
+    <ion-item-group
+      *ngFor="let collection of collections"
+      class="collection-group"
+    >
+      <div class="collection-summary">
+        <ion-item-divider
+          class="collection-ribbon"
+          (click)="openCollection(collection)"
+          role="button"
+          tabindex="0"
+        >
           <ion-label class="collection-name">{{ collection.name }}</ion-label>
-          <ion-buttons slot="end">
-            <ion-button fill="clear" size="small" (click)="onEditCollection(collection)">
-              <ion-icon name="pencil-outline" slot="icon-only"></ion-icon>
-            </ion-button>
-            <ion-button fill="clear" size="small" color="danger" (click)="confirmDeleteCollection(collection)">
-              <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
-            </ion-button>
-          </ion-buttons>
         </ion-item-divider>
+
+        <ion-buttons class="collection-actions">
+          <ion-button
+            class="collection-icon-btn"
+            fill="clear"
+            size="small"
+            (click)="stopCollectionClick($event); onEditCollection(collection)"
+            aria-label="Editar colecao"
+          >
+            <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+          <ion-button
+            class="collection-icon-btn"
+            fill="clear"
+            size="small"
+            (click)="stopCollectionClick($event); confirmDeleteCollection(collection)"
+            aria-label="Apagar colecao"
+          >
+            <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </div>
 
       <ion-text *ngIf="collection.books.length === 0" class="state-text">
         <p>Esta colecao ainda nao tem livros.</p>
@@ -30,33 +53,30 @@
 
       <ion-item *ngIf="collection.books.length > 0" class="scroll-item" lines="none">
         <app-books-grid
-          [books]="collection.books"
+          [books]="getCollectionPreviewBooks(collection)"
           [button]="true"
           layout="scroll"
           (bookClick)="onBookClick($event)"
         ></app-books-grid>
       </ion-item>
+
+      <ion-text *ngIf="getRemainingBooksCount(collection) > 0" class="more-books-text">
+        <p>+{{ getRemainingBooksCount(collection) }} livros</p>
+      </ion-text>
     </ion-item-group>
   </ion-list>
 
-  <ion-row class="create-row">
-    <ion-col class="ion-text-center">
-      <ion-button
-        class="create-btn"
-        fill="solid"
-        shape="round"
-        (click)="onCreateCollection()"
-      >
-        <ion-label>Criar nova Colecao</ion-label>
-      </ion-button>
-    </ion-col>
-  </ion-row>
+  <div class="create-row">
+    <ion-button
+      class="create-btn"
+      fill="solid"
+      expand="block"
+      (click)="onCreateCollection()"
+    >
+      Criar nova Colecao
+    </ion-button>
+  </div>
 
-  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
-    <ion-fab-button class="add-fab" (click)="onCreateCollection()">
-      <ion-icon name="add"></ion-icon>
-    </ion-fab-button>
-  </ion-fab>
 </ion-content>
 
 <ion-footer class="ion-no-border">

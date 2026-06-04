@@ -1,21 +1,15 @@
-.search-toolbar {
-  --min-height: 52px;
-  --padding-end: 8px;
-  padding-bottom: 8px;
+// ion-searchbar: herda o padrão global.
+// .custom-searchbar mantida por compatibilidade com o HTML existente — sem redefinições.
+.custom-searchbar {
+  // Os valores abaixo já estão definidos globalmente em ion-searchbar.
+  // Mantemos a classe vazia para não quebrar o binding no HTML.
 }
 
-.custom-searchbar {
-  --background: var(--app-surface);
-  --border-radius: 24px;
-  --box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-  --color: var(--app-text);
-  --icon-color: var(--app-muted);
-  --padding-end: 16px;
-  --padding-start: 16px;
-  --placeholder-color: var(--app-muted);
-  font-size: 13px;
-  height: 40px;
-  padding: 0;
+.search-toolbar {
+  --min-height: 52px;
+  --padding-end: var(--app-page-x);
+  --padding-start: var(--app-page-x);
+  padding-bottom: 10px;
 }
 
 .filter-btn {
@@ -35,13 +29,4 @@
   margin: 24px auto;
 }
 
-.state-text {
-  color: var(--app-muted);
-  display: block;
-  padding: 24px 16px 8px;
-  text-align: center;
-
-  p {
-    margin: 0;
-  }
-}
+// .state-text já definido globalmente

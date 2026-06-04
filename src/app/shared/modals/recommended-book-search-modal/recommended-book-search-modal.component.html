@@ -1,0 +1,56 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Adicionar Livro Semelhante</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="cancel()">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="recommended-search-content">
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <ion-searchbar
+          [(ngModel)]="searchTerm"
+          debounce="300"
+          enterkeyhint="search"
+          placeholder="Pesquisar na Google Books"
+          (ionClear)="books = []; errorMessage = ''"
+          (keyup.enter)="search()"
+        ></ion-searchbar>
+      </ion-col>
+      <ion-col size="auto">
+        <ion-button class="search-btn" (click)="search()">
+          <ion-icon slot="icon-only" name="search-outline"></ion-icon>
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-spinner *ngIf="isLoading" class="search-spinner"></ion-spinner>
+
+  <ion-text *ngIf="errorMessage && !isLoading" color="medium" class="state-text">
+    <p>{{ errorMessage }}</p>
+  </ion-text>
+
+  <ion-list *ngIf="books.length > 0 && !isLoading" lines="none" class="results-list">
+    <ion-item
+      *ngFor="let book of books"
+      button="true"
+      detail="true"
+      class="result-item"
+      (click)="selectBook(book)"
+    >
+      <ion-thumbnail slot="start">
+        <ion-img [src]="book.thumbnail" [alt]="book.title"></ion-img>
+      </ion-thumbnail>
+      <ion-label>
+        <h2>{{ book.title }}</h2>
+        <p>{{ book.author }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

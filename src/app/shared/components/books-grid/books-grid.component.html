@@ -1,11 +1,36 @@
 <ion-grid class="books-grid" [class.books-grid--scroll]="layout === 'scroll'">
   <ion-row>
-    <ion-col size="4" *ngFor="let book of books">
-      <app-book-card
-        [book]="book"
-        [button]="button"
-        (bookClick)="onBookClick(book)"
-      ></app-book-card>
+    <ion-col
+      size="4"
+      *ngFor="let book of books"
+      class="books-grid__col"
+      [class.books-grid__col--selectable]="selectable"
+      [class.books-grid__col--selected]="isBookSelected(book)"
+      (click)="onSelectionToggle(book)"
+    >
+      <ng-container *ngIf="selectable; else bookCard">
+        <ion-item lines="none" class="books-grid__item">
+          <ion-checkbox
+            slot="start"
+            class="books-grid__checkbox"
+            [checked]="isBookSelected(book)"
+            [attr.aria-label]="'Selecionar ' + book.title"
+          ></ion-checkbox>
+
+          <app-book-card
+            [book]="book"
+            [button]="false"
+          ></app-book-card>
+        </ion-item>
+      </ng-container>
+
+      <ng-template #bookCard>
+        <app-book-card
+          [book]="book"
+          [button]="button"
+          (bookClick)="onBookClick(book)"
+        ></app-book-card>
+      </ng-template>
     </ion-col>
   </ion-row>
 </ion-grid>

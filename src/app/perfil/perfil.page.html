@@ -56,7 +56,7 @@
         </ion-item>
 
         <ion-item lines="none">
-          <ion-button expand="block" (click)="onEditGenres()">
+          <ion-button expand="block" class="profile-action-btn" (click)="onEditGenres()">
             Generos Preferidos
           </ion-button>
         </ion-item>
@@ -105,9 +105,14 @@
 
   <ion-modal [isOpen]="isGenreModalOpen" (didDismiss)="onGenreModalDismiss()">
     <ng-template>
-      <ion-header>
+      <ion-header class="ion-no-border">
         <ion-toolbar>
           <ion-title>Generos Preferidos</ion-title>
+          <ion-buttons slot="end">
+            <ion-button fill="clear" (click)="closeGenreModal()">
+              <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
         </ion-toolbar>
       </ion-header>
 
@@ -115,6 +120,7 @@
         <ion-searchbar
           placeholder="Pesquisar generos"
           [showCancelButton]="'never'"
+          class="modal-searchbar"
           [value]="genreSearch"
           (ionInput)="onGenreSearchChange($event)"
         ></ion-searchbar>
@@ -140,8 +146,7 @@
           <ion-row>
             <ion-col size="auto" *ngFor="let genre of filteredGenres">
               <ion-chip
-                [color]="isGenreSelected(genre) ? 'primary' : 'medium'"
-                [outline]="!isGenreSelected(genre)"
+                [class.genre-chip--selected]="isGenreSelected(genre)"
                 (click)="toggleGenre(genre)"
               >
                 <ion-icon *ngIf="isGenreSelected(genre)" name="checkmark-circle"></ion-icon>
@@ -158,7 +163,7 @@
         </ion-list>
       </ion-content>
 
-      <ion-footer>
+      <ion-footer class="ion-no-border">
         <ion-toolbar>
           <ion-buttons slot="start">
             <ion-button fill="clear" (click)="closeGenreModal()">Cancelar</ion-button>

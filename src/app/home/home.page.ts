@@ -3,8 +3,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { catchError, finalize, forkJoin, map, of, switchMap } from 'rxjs';
 
-import { BookCardData } from '../shared/components/book-card/book-card.component';
-import { AppBook } from '../shared/models/book.model';
+import { BookCardData } from '../shared/interfaces/book.interfaces';
+import { AppBook } from '../shared/interfaces/book.interfaces';
 import { GoogleBooksService } from '../shared/services/google-books.service';
 import { LibraryDataService } from '../shared/services/library-data.service';
 import { UserPreferencesService } from '../shared/services/user-preferences.service';
@@ -14,6 +14,14 @@ interface HomeGenreSection {
   books: AppBook[];
 }
 
+/**
+ * Pagina responsavel pela home personalizada por generos preferidos.
+ *
+ * Funcionalidades:
+ * - Carregamento de generos preferidos
+ * - Sugestoes de livros por genero
+ * - Navegacao para detalhes do livro
+ */
 @Component({
   selector: 'app-home',
   standalone: false,
@@ -32,22 +40,34 @@ export class HomePage implements OnInit {
   private readonly router = inject(Router);
   private readonly userPreferencesService = inject(UserPreferencesService);
 
+  /**
+   * Inicia o carregamento das secoes da home.
+   */
   ngOnInit(): void {
     this.loadHomeBooks();
   }
 
+  /**
+   * Navega para o detalhe do livro selecionado.
+   */
   onBookClick(book: BookCardData): void {
     if (book.id) {
       this.router.navigate(['/book-detail', book.id]);
     }
   }
 
+  /**
+   * Mensagem exibida quando nao ha livros para mostrar.
+   */
   get emptyStateMessage(): string {
     return this.hasPreferredGenres
       ? 'Nenhum livro encontrado para os generos selecionados.'
       : 'Escolha os seus generos preferidos no Perfil.';
   }
 
+  /**
+   * Carrega livros por genero preferido evitando chamadas quando nao ha generos.
+   */
   private loadHomeBooks(): void {
     this.userPreferencesService
       .getPreferredGenres()
@@ -100,12 +120,17 @@ export class HomePage implements OnInit {
       )
       .subscribe(sections => {
         this.genreSections = sections;
-        this.libraryDataService.saveBooks(
-          sections.reduce<AppBook[]>(
-            (books, section) => [...books, ...section.books],
-            [],
-          ),
-        );
+        this.libraryDataService.saveBooks(this.getSectionBooks(sections));
       });
+  }
+
+  /**
+   * Junta os livros das secoes mantendo a ordem de exibicao.
+   */
+  private getSectionBooks(sections: readonly HomeGenreSection[]): AppBook[] {
+    return sections.reduce<AppBook[]>(
+      (books, section) => books.concat(section.books),
+      [],
+    );
   }
 }
