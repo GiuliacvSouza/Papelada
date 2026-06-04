@@ -13,7 +13,7 @@
     <ion-row class="ion-justify-content-center">
       <ion-col size="auto">
         <ion-avatar class="profile-avatar" (click)="onEditAvatar()" style="cursor:pointer;">
-          <img *ngIf="user.foto_perfil; else fallbackAvatar" [src]="user.foto_perfil" />
+          <img *ngIf="user.foto_perfil; else fallbackAvatar" [src]="avatarSrc" />
           <ng-template #fallbackAvatar>
             <ion-icon name="person-outline" class="avatar-icon"></ion-icon>
           </ng-template>

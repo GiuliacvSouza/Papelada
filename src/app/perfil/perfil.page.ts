@@ -3,6 +3,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { AlertController, ToastController, ActionSheetController } from '@ionic/angular';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { Filesystem, Directory } from '@capacitor/filesystem';
+import { Capacitor } from '@capacitor/core';
 import { catchError, finalize, of } from 'rxjs';
 
 import { normalizeSearchText } from '../shared/utils/book.utils';
@@ -118,8 +120,13 @@ export class PerfilPage implements OnInit {
               source: CameraSource.Camera,
             });
 
-            if (photo?.dataUrl) {
-              this.libraryDataService.updateProfile({ foto_perfil: photo.dataUrl });
+            if (photo) {
+              try {
+                const saved = await this.savePicture(photo);
+                this.libraryDataService.updateProfile({ foto_perfil: saved ?? photo.dataUrl });
+              } catch {
+                this.libraryDataService.updateProfile({ foto_perfil: photo.dataUrl });
+              }
             }
           } catch {
             /* cancel/error */
@@ -137,8 +144,13 @@ export class PerfilPage implements OnInit {
               source: CameraSource.Photos,
             });
 
-            if (photo?.dataUrl) {
-              this.libraryDataService.updateProfile({ foto_perfil: photo.dataUrl });
+            if (photo) {
+              try {
+                const saved = await this.savePicture(photo);
+                this.libraryDataService.updateProfile({ foto_perfil: saved ?? photo.dataUrl });
+              } catch {
+                this.libraryDataService.updateProfile({ foto_perfil: photo.dataUrl });
+              }
             }
           } catch {
             /* cancel/error */
@@ -160,6 +172,70 @@ export class PerfilPage implements OnInit {
 
     const sheet = await this.actionSheetController.create({ header: 'Editar foto de perfil', buttons });
     await sheet.present();
+  }
+
+  /**
+   * Retorna uma src utilizável para o avatar (DataURL ou caminho convertido).
+   */
+  get avatarSrc(): string | undefined {
+    if (!this.user?.foto_perfil) {
+      return undefined;
+    }
+
+    try {
+      if (this.user.foto_perfil.startsWith('data:')) {
+        return this.user.foto_perfil;
+      }
+    } catch {
+      // ignore
+    }
+
+    try {
+      return Capacitor.convertFileSrc(this.user.foto_perfil);
+    } catch {
+      return this.user.foto_perfil;
+    }
+  }
+
+  private async savePicture(photo: { dataUrl?: string; webPath?: string } ): Promise<string | undefined> {
+    // Obter base64 a partir do DataURL ou fetch da webPath
+    let base64Data: string | undefined;
+
+    if (photo.dataUrl) {
+      const parts = photo.dataUrl.split(',');
+      base64Data = parts.length > 1 ? parts[1] : parts[0];
+    } else if (photo.webPath) {
+      const response = await fetch(photo.webPath);
+      const blob = await response.blob();
+      const dataUrl = await this.blobToDataURL(blob);
+      const parts = dataUrl.split(',');
+      base64Data = parts.length > 1 ? parts[1] : parts[0];
+    }
+
+    if (!base64Data) {
+      return undefined;
+    }
+
+    const fileName = `profile_${this.user?.id ?? 'user'}_${new Date().getTime()}.jpeg`;
+
+    const saved = await Filesystem.writeFile({
+      path: fileName,
+      data: base64Data,
+      directory: Directory.Data,
+    });
+
+    return saved.uri ?? undefined;
+  }
+
+  private blobToDataURL(blob: Blob): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = () => {
+        resolve(reader.result as string);
+      };
+      reader.readAsDataURL(blob);
+    });
   }
 
   /**
