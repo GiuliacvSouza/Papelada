@@ -238,8 +238,34 @@ export class PerfilPage implements OnInit {
         {
           text: 'Guardar',
           handler: data => {
+            const raw = data?.value ?? '';
+            const val = String(raw).trim();
+
+            if (field === 'name' && !val) {
+              this.presentToast('Nome não pode ficar vazio.');
+              return false;
+            }
+
+            if (field === 'email') {
+              const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+              if (!emailRegex.test(val)) {
+                this.presentToast('Email inválido.');
+                return false;
+              }
+            }
+
+            if (field === 'bio' && val.length > 300) {
+              this.presentToast('Bio deve ter no máximo 300 caracteres.');
+              return false;
+            }
+
+            if (field === 'passwordMask') {
+              this.presentToast('Alteração de senha não disponível aqui.');
+              return false;
+            }
+
             this.libraryDataService.updateProfile({
-              [field]: data.value || '',
+              [field]: val,
             });
           },
         },
