@@ -409,3 +409,28 @@ ion-searchbar .searchbar-input {
   font-size: 15px;
 }
 
+/* Override específico e de alta prioridade para garantir aplicação */
+ion-searchbar::part(container) {
+  background: #ffffff !important;
+  border-radius: 24px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06) !important;
+  padding-inline: 16px !important;
+  border: none !important;
+}
+
+ion-searchbar::part(input) {
+  color: #333 !important;
+  font-family: var(--app-font-body) !important;
+  font-size: 15px !important;
+}
+
+ion-searchbar::part(search-icon),
+ion-searchbar::part(clear-button) {
+  color: #8c8c8c !important;
+}
+
+ion-searchbar .searchbar-input::placeholder {
+  color: #8c8c8c !important;
+  opacity: 1 !important;
+}
+
