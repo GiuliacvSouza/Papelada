@@ -12,8 +12,11 @@
   <ion-grid class="profile-header">
     <ion-row class="ion-justify-content-center">
       <ion-col size="auto">
-        <ion-avatar class="profile-avatar">
-          <ion-icon name="person-outline" class="avatar-icon"></ion-icon>
+        <ion-avatar class="profile-avatar" (click)="onEditAvatar()" style="cursor:pointer;">
+          <img *ngIf="user.foto_perfil; else fallbackAvatar" [src]="user.foto_perfil" />
+          <ng-template #fallbackAvatar>
+            <ion-icon name="person-outline" class="avatar-icon"></ion-icon>
+          </ng-template>
         </ion-avatar>
       </ion-col>
     </ion-row>
@@ -72,21 +75,6 @@
 
     <ion-card-content>
       <ion-list lines="full">
-
-        <ion-item button detail="true" detailIcon="chevron-forward-outline" (click)="onNotifications()">
-          <ion-icon slot="start" name="notifications-outline" class="item-icon"></ion-icon>
-          <ion-label>Notificações</ion-label>
-        </ion-item>
-
-        <ion-item button detail="true" detailIcon="chevron-forward-outline" (click)="onTerms()">
-          <ion-icon slot="start" name="document-outline" class="item-icon"></ion-icon>
-          <ion-label>Termos e condições</ion-label>
-        </ion-item>
-
-        <ion-item button detail="true" detailIcon="chevron-forward-outline" (click)="onSupport()">
-          <ion-icon slot="start" name="headset-outline" class="item-icon"></ion-icon>
-          <ion-label>Suporte</ion-label>
-        </ion-item>
 
         <ion-item button detail="false" lines="none" (click)="onLogout()">
           <ion-icon slot="start" name="log-out-outline" class="item-icon"></ion-icon>

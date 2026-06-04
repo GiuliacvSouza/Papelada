@@ -38,6 +38,7 @@ export interface UserProfile {
   bio: string;
   passwordMask: string;
   favoriteGenres: string[];
+  foto_perfil?: string;
 }
 
 export interface RegisterUserData {
@@ -90,6 +91,7 @@ interface StoredUser {
   bio: string;
   passwordMask: string;
   favoriteGenres: string[];
+  foto_perfil?: string;
   createdAt: string;
 }
 
@@ -309,6 +311,7 @@ export class LibraryDataService {
               bio: profile.bio ?? user.bio,
               passwordMask: profile.passwordMask ?? user.passwordMask,
               favoriteGenres: profile.favoriteGenres ?? user.favoriteGenres,
+              foto_perfil: profile.foto_perfil ?? user.foto_perfil,
             }
           : user,
       ),
@@ -888,6 +891,7 @@ export class LibraryDataService {
       bio: user.bio,
       passwordMask: user.passwordMask,
       favoriteGenres: user.favoriteGenres,
+      foto_perfil: user.foto_perfil,
     };
   }
 
@@ -909,6 +913,7 @@ export class LibraryDataService {
       bio: '',
       passwordMask: '',
       favoriteGenres: [],
+      foto_perfil: '',
       createdAt: '',
     };
   }

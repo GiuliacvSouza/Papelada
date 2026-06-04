@@ -1,7 +1,8 @@
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
-import { AlertController, ToastController } from '@ionic/angular';
+import { AlertController, ToastController, ActionSheetController } from '@ionic/angular';
+import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { catchError, finalize, of } from 'rxjs';
 
 import { normalizeSearchText } from '../shared/utils/book.utils';
@@ -45,6 +46,7 @@ export class PerfilPage implements OnInit {
   selectedGenres: string[] = [];
 
   private readonly alertController = inject(AlertController);
+  private readonly actionSheetController = inject(ActionSheetController);
   private readonly destroyRef = inject(DestroyRef);
   private readonly googleBooksService = inject(GoogleBooksService);
   private readonly libraryDataService = inject(LibraryDataService);
@@ -98,6 +100,66 @@ export class PerfilPage implements OnInit {
    */
   async onEditBio(): Promise<void> {
     await this.editTextField('Bio', 'bio', this.user.bio, 'textarea');
+  }
+
+  /**
+   * Edita/atualiza a foto de perfil usando Capacitor Camera.
+   */
+  async onEditAvatar(): Promise<void> {
+    const buttons: any[] = [
+      {
+        text: 'Tirar foto',
+        icon: 'camera',
+        handler: async () => {
+          try {
+            const photo = await Camera.getPhoto({
+              quality: 80,
+              resultType: CameraResultType.DataUrl,
+              source: CameraSource.Camera,
+            });
+
+            if (photo?.dataUrl) {
+              this.libraryDataService.updateProfile({ foto_perfil: photo.dataUrl });
+            }
+          } catch {
+            /* cancel/error */
+          }
+        },
+      },
+      {
+        text: 'Escolher da galeria',
+        icon: 'image',
+        handler: async () => {
+          try {
+            const photo = await Camera.getPhoto({
+              quality: 80,
+              resultType: CameraResultType.DataUrl,
+              source: CameraSource.Photos,
+            });
+
+            if (photo?.dataUrl) {
+              this.libraryDataService.updateProfile({ foto_perfil: photo.dataUrl });
+            }
+          } catch {
+            /* cancel/error */
+          }
+        },
+      },
+    ];
+
+    if (this.user.foto_perfil) {
+      buttons.push({
+        text: 'Remover foto',
+        icon: 'trash',
+        role: 'destructive',
+        handler: () => this.libraryDataService.updateProfile({ foto_perfil: '' }),
+      });
+    }
+
+    buttons.push({ text: 'Cancelar', role: 'cancel' });
+
+    const sheet = await this.actionSheetController.create({ header: 'Editar foto de perfil', buttons });
+    await sheet.present();
   }
 
   /**
@@ -177,27 +239,6 @@ export class PerfilPage implements OnInit {
    */
   async onEditPassword(): Promise<void> {
     await this.editTextField('Senha', 'passwordMask', this.user.passwordMask);
-  }
-
-  /**
-   * Ponto de extensao para futuras preferencias de notificacoes.
-   */
-  async onNotifications(): Promise<void> {
-    await this.presentToast('Notificações — funcionalidade em desenvolvimento.');
-  }
-
-  /**
-   * Ponto de extensao para futura pagina de termos.
-   */
-  async onTerms(): Promise<void> {
-    await this.presentToast('Termos e condições — funcionalidade em desenvolvimento.');
-  }
-
-  /**
-   * Ponto de extensao para futuro fluxo de suporte.
-   */
-  async onSupport(): Promise<void> {
-    await this.presentToast('Suporte — funcionalidade em desenvolvimento.');
   }
 
   /**
