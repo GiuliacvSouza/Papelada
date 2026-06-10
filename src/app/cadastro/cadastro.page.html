@@ -13,7 +13,7 @@
     <ion-row class="ion-justify-content-center ion-align-items-center cadastro-row">
       <ion-col size="12" size-sm="10" size-md="8" size-lg="6">
 
-        <ion-card class="cadastro-card">
+        <ion-card class="auth-card">
           <ion-card-content>
 
             <div class="card-header">
@@ -25,91 +25,110 @@
               </ion-text>
             </div>
 
-            <ion-text *ngIf="errorMessage" color="danger" class="form-error">
+            <ion-text *ngIf="errorMessage" color="danger" class="auth-error">
               <p>{{ errorMessage }}</p>
             </ion-text>
 
             <form [formGroup]="cadastroForm">
               <!-- Nome Field -->
-              <ion-row class="label-row">
+              <ion-row class="auth-label-row">
                 <ion-col>
-                  <ion-label class="field-label">Nome</ion-label>
+                  <ion-label class="auth-field-label">Nome</ion-label>
                 </ion-col>
                 <ion-col class="ion-text-end">
-                  <ion-label class="required-label">Obrigatório</ion-label>
+                  <ion-label class="auth-required-label">Obrigatório</ion-label>
                 </ion-col>
               </ion-row>
 
-              <ion-item class="form-item" [class.item-valid]="cadastroForm.get('nome')?.valid && cadastroForm.get('nome')?.touched">
+              <ion-item class="auth-item" [class.item-valid]="cadastroForm.get('nome')?.valid && cadastroForm.get('nome')?.touched">
                 <ion-input
                   type="text"
                   placeholder="Nome Completo"
                   formControlName="nome"
-                  class="form-input">
+                  class="auth-input">
                 </ion-input>
-                <ion-icon *ngIf="cadastroForm.get('nome')?.valid && cadastroForm.get('nome')?.touched" name="checkmark-circle" color="success" slot="end" class="validation-icon"></ion-icon>
+                <ion-icon *ngIf="cadastroForm.get('nome')?.valid && cadastroForm.get('nome')?.touched" name="checkmark-circle" color="success" slot="end" class="auth-validation-icon"></ion-icon>
               </ion-item>
 
               <!-- Email Field -->
-              <ion-row class="label-row">
+              <ion-row class="auth-label-row">
                 <ion-col>
-                  <ion-label class="field-label">Email</ion-label>
+                  <ion-label class="auth-field-label">Email</ion-label>
                 </ion-col>
                 <ion-col class="ion-text-end">
-                  <ion-label class="required-label">Obrigatório</ion-label>
+                  <ion-label class="auth-required-label">Obrigatório</ion-label>
                 </ion-col>
               </ion-row>
 
-              <ion-item class="form-item" [class.item-valid]="cadastroForm.get('email')?.valid && cadastroForm.get('email')?.touched">
+              <ion-item class="auth-item" [class.item-valid]="cadastroForm.get('email')?.valid && cadastroForm.get('email')?.touched">
                 <ion-input
                   type="email"
                   placeholder="hola@soytian.tech"
                   formControlName="email"
-                  class="form-input">
+                  class="auth-input">
                 </ion-input>
-                <ion-icon *ngIf="cadastroForm.get('email')?.valid && cadastroForm.get('email')?.touched" name="checkmark-circle" color="success" slot="end" class="validation-icon"></ion-icon>
+                <ion-icon *ngIf="cadastroForm.get('email')?.valid && cadastroForm.get('email')?.touched" name="checkmark-circle" color="success" slot="end" class="auth-validation-icon"></ion-icon>
               </ion-item>
 
               <!-- Senha Field -->
-              <ion-row class="label-row">
+              <ion-row class="auth-label-row">
                 <ion-col>
-                  <ion-label class="field-label">Senha</ion-label>
+                  <ion-label class="auth-field-label">Senha</ion-label>
                 </ion-col>
                 <ion-col class="ion-text-end">
-                  <ion-label class="required-label">Obrigatório</ion-label>
+                  <ion-label class="auth-required-label">Obrigatório</ion-label>
                 </ion-col>
               </ion-row>
 
-              <ion-item class="form-item">
+              <ion-item class="auth-item" [class.item-valid]="cadastroForm.get('password')?.valid && cadastroForm.get('password')?.touched">
                 <ion-input
                   [type]="showPassword ? 'text' : 'password'"
                   placeholder="Senha"
                   formControlName="password"
-                  class="form-input">
+                  class="auth-input">
                 </ion-input>
-                <ion-button fill="clear" slot="end" (click)="togglePassword()" class="eye-btn">
+                <ion-button fill="clear" slot="end" (click)="togglePassword()" class="auth-eye-btn">
                   <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'" color="medium"></ion-icon>
                 </ion-button>
               </ion-item>
 
+              <!-- Password Requirements Checklist -->
+              <div class="password-checklist" *ngIf="cadastroForm.get('password')?.touched || cadastroForm.get('password')?.dirty">
+                <div
+                  class="password-checklist__item"
+                  *ngFor="let req of passwordRequirements"
+                  [class.passed]="req.passed"
+                >
+                  <ion-icon
+                    [name]="req.passed ? 'checkmark-circle' : 'close-circle'"
+                    [color]="req.passed ? 'success' : 'danger'"
+                  ></ion-icon>
+                  <span>{{ req.label }}</span>
+                </div>
+              </div>
+
               <!-- Confirmar Senha Field -->
-              <ion-row class="label-row">
+              <ion-row class="auth-label-row">
                 <ion-col>
-                  <ion-label class="field-label">Confirmar Senha</ion-label>
+                  <ion-label class="auth-field-label">Confirmar Senha</ion-label>
                 </ion-col>
                 <ion-col class="ion-text-end">
-                  <ion-label class="required-label">Obrigatório</ion-label>
+                  <ion-label class="auth-required-label">Obrigatório</ion-label>
                 </ion-col>
               </ion-row>
 
-              <ion-item class="form-item" [class.item-error]="cadastroForm.hasError('passwordMismatch') && cadastroForm.get('confirmPassword')?.touched">
+              <ion-item
+                class="auth-item"
+                [class.item-valid]="cadastroForm.get('confirmPassword')?.valid && cadastroForm.get('confirmPassword')?.touched && !cadastroForm.hasError('passwordMismatch')"
+                [class.item-error]="cadastroForm.hasError('passwordMismatch') && cadastroForm.get('confirmPassword')?.touched"
+              >
                 <ion-input
                   [type]="showConfirmPassword ? 'text' : 'password'"
                   placeholder="Senha"
                   formControlName="confirmPassword"
-                  class="form-input">
+                  class="auth-input">
                 </ion-input>
-                <ion-button fill="clear" slot="end" (click)="toggleConfirmPassword()" class="eye-btn">
+                <ion-button fill="clear" slot="end" (click)="toggleConfirmPassword()" class="auth-eye-btn">
                   <ion-icon [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'" color="medium"></ion-icon>
                 </ion-button>
               </ion-item>

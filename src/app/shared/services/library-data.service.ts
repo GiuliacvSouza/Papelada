@@ -5,6 +5,7 @@ import { BehaviorSubject, Observable, map } from 'rxjs';
 import { AppBook, RecommendedBook } from '../interfaces/book.interfaces';
 import { normalizeRatingValue } from '../utils/book.utils';
 import { STORAGE_KEY, LEGACY_STORAGE_KEYS } from '../constants/app.constants';
+import { hashPassword, verifyPassword, createResetToken, isTokenValid } from './auth.service';
 
 /**
  * Servico responsavel pela persistencia local de utilizadores, livros,
@@ -83,6 +84,12 @@ export interface BookReview {
   recommendedBooks: RecommendedBook[];
 }
 
+interface PasswordResetEntry {
+  email: string;
+  token: string;
+  expiresAt: number;
+}
+
 interface StoredUser {
   id: number;
   name: string;
@@ -101,6 +108,7 @@ interface LocalDatabase {
   books: Record<string, AppBook>;
   collections: UserCollection[];
   reviews: BookReview[];
+  resetTokens: PasswordResetEntry[];
   nextUserId: number;
   nextCollectionId: number;
   nextReviewId: number;
@@ -152,22 +160,77 @@ export class LibraryDataService {
   }
 
   /**
-   * Devolve a senha original de um utilizador pelo email, ou null se nao encontrado.
-   * Usado apenas na recuperacao local de senha.
+   * Creates a password reset token for the given email and returns it.
+   * If the email does not exist, returns null.
    */
-  findPasswordByEmail(emailValue: string): string | null {
+  createPasswordResetToken(emailValue: string): { token: string; expiresAt: number } | null {
     const email = this.normalizeEmail(emailValue);
-    const user = this.dbSubject.value.users.find(u => u.email === email);
+    const db = this.dbSubject.value;
+    const user = db.users.find(u => u.email === email);
 
     if (!user) {
       return null;
     }
 
-    try {
-      return decodeURIComponent(escape(atob(user.passwordHash)));
-    } catch {
+    const resetEntry = createResetToken(30);
+
+    this.commit({
+      ...db,
+      resetTokens: [
+        ...db.resetTokens.filter(t => t.email !== email),
+        {
+          email,
+          token: resetEntry.token,
+          expiresAt: resetEntry.expiresAt,
+        },
+      ],
+    });
+
+    return resetEntry;
+  }
+
+  /**
+   * Validates a reset token and returns the associated email if valid.
+   */
+  validateResetToken(token: string): string | null {
+    const db = this.dbSubject.value;
+    const entry = db.resetTokens.find(t => t.token === token);
+
+    if (!entry || !isTokenValid(entry.expiresAt)) {
       return null;
     }
+
+    return entry.email;
+  }
+
+  /**
+   * Updates the password for the user associated with a valid reset token.
+   */
+  async resetPasswordWithToken(token: string, newPassword: string): Promise<boolean> {
+    const db = this.dbSubject.value;
+    const entry = db.resetTokens.find(t => t.token === token);
+
+    if (!entry || !isTokenValid(entry.expiresAt)) {
+      return false;
+    }
+
+    const hash = await hashPassword(newPassword);
+
+    this.commit({
+      ...db,
+      users: db.users.map(u =>
+        u.email === entry.email
+          ? {
+              ...u,
+              passwordHash: hash,
+              passwordMask: '*'.repeat(newPassword.length),
+            }
+          : u,
+      ),
+      resetTokens: db.resetTokens.filter(t => t.token !== token),
+    });
+
+    return true;
   }
 
   /**
@@ -193,8 +256,9 @@ export class LibraryDataService {
 
   /**
    * Cria um utilizador e as suas colecoes de sistema iniciais.
+   * Uses async SHA-256 hashing for secure password storage.
    */
-  registerUser(data: RegisterUserData): AuthResult {
+  async registerUserAsync(data: RegisterUserData): Promise<AuthResult> {
     const name = data.name.trim();
     const email = this.normalizeEmail(data.email);
     const password = data.password.trim();
@@ -211,16 +275,17 @@ export class LibraryDataService {
     if (db.users.some(user => user.email === email)) {
       return {
         success: false,
-        message: 'Este email ja esta cadastrado.',
+        message: 'Já existe uma conta associada a este e-mail.',
       };
     }
 
+    const passwordHash = await hashPassword(password);
     const now = new Date().toISOString();
     const user: StoredUser = {
       id: db.nextUserId,
       name,
       email,
-      passwordHash: this.hashPassword(password),
+      passwordHash,
       bio: 'Ainda sem bio.',
       passwordMask: '*'.repeat(password.length),
       favoriteGenres: [],
@@ -249,17 +314,27 @@ export class LibraryDataService {
 
   /**
    * Valida credenciais e ativa a sessao do utilizador encontrado.
+   * Uses async SHA-256 verification.
    */
-  login(emailValue: string, passwordValue: string): AuthResult {
+  async loginAsync(emailValue: string, passwordValue: string): Promise<AuthResult> {
     const email = this.normalizeEmail(emailValue);
     const password = passwordValue.trim();
     const db = this.dbSubject.value;
     const user = db.users.find(candidate => candidate.email === email);
 
-    if (!user || user.passwordHash !== this.hashPassword(password)) {
+    if (!user) {
       return {
         success: false,
-        message: 'Email ou senha invalidos.',
+        message: 'Email ou senha inválidos.',
+      };
+    }
+
+    const isValid = await verifyPassword(password, user.passwordHash);
+
+    if (!isValid) {
+      return {
+        success: false,
+        message: 'Email ou senha inválidos.',
       };
     }
 
@@ -874,6 +949,7 @@ export class LibraryDataService {
       books: {},
       collections: [],
       reviews: [],
+      resetTokens: [],
       nextUserId: 1,
       nextCollectionId: 1,
       nextReviewId: 1,
@@ -913,7 +989,6 @@ export class LibraryDataService {
       bio: '',
       passwordMask: '',
       favoriteGenres: [],
-      foto_perfil: '',
       createdAt: '',
     };
   }
@@ -991,5 +1066,24 @@ export class LibraryDataService {
    */
   private async writeStorage(db: LocalDatabase): Promise<void> {
     await this.storage.set(STORAGE_KEY, db);
+  }
+
+  /**
+   * Limpa todos os dados de usuário e reinicializa o banco de dados vazio.
+   * Útil para entregar a aplicação em estado limpo.
+   */
+  async clearAllData(): Promise<void> {
+    // Remove todas as chaves legadas
+    for (const key of LEGACY_STORAGE_KEYS) {
+      await this.storage.remove(key);
+    }
+    
+    // Remove a chave principal de armazenamento
+    await this.storage.remove(STORAGE_KEY);
+    
+    // Reinicializa o banco de dados vazio
+    const emptyDb = this.createEmptyDatabase();
+    this.dbSubject.next(emptyDb);
+    await this.writeStorage(emptyDb);
   }
 }

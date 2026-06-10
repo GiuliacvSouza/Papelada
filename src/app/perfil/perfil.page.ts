@@ -384,6 +384,7 @@ export class PerfilPage implements OnInit {
             this.libraryDataService.updateProfile({
               [field]: val,
             });
+            return true;
           },
         },
       ],

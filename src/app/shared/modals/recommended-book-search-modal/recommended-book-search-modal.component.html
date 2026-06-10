@@ -10,25 +10,22 @@
 </ion-header>
 
 <ion-content class="recommended-search-content">
-  <ion-grid>
-    <ion-row>
-      <ion-col>
-        <ion-searchbar
-          [(ngModel)]="searchTerm"
-          debounce="300"
-          enterkeyhint="search"
-          placeholder="Pesquisar na Google Books"
-          (ionClear)="books = []; errorMessage = ''"
-          (keyup.enter)="search()"
-        ></ion-searchbar>
-      </ion-col>
-      <ion-col size="auto">
-        <ion-button class="search-btn" (click)="search()">
-          <ion-icon slot="icon-only" name="search-outline"></ion-icon>
-        </ion-button>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
+  <div class="recommended-search-wrapper">
+    <div class="recommended-search-row">
+      <ion-searchbar
+        [(ngModel)]="searchTerm"
+        debounce="300"
+        enterkeyhint="search"
+        placeholder="Pesquisar na Google Books"
+        class="app-searchbar"
+        (ionClear)="books = []; errorMessage = ''"
+        (keyup.enter)="search()"
+      ></ion-searchbar>
+      <ion-button class="recommended-search-action" (click)="search()">
+        <ion-icon slot="icon-only" name="search-outline"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
 
   <ion-spinner *ngIf="isLoading" class="search-spinner"></ion-spinner>
 

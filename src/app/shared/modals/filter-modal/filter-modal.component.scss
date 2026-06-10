@@ -1,43 +1,21 @@
-// === Tokens ===
-$color-primary:     var(--app-action-bg);
-$color-selected:    var(--app-action-outline-text);
+// =============================================
+// FILTER MODAL — page-specific overrides
+// Shared modal styles are in global.scss (.app-modal-header, .app-modal-content, .app-modal-footer).
+// =============================================
+
 $color-card-border: var(--app-warm);
 $color-divider:     var(--app-border);
-$color-bg:          var(--app-bg);
-$color-card-bg:     var(--app-surface);
-$color-text:        var(--app-title);
-$color-text-muted:  var(--app-muted);
-$radius-card:       var(--app-radius-md);
+$color-selected:    var(--app-action-outline-text);
 
 :host {
   display: flex;
   flex-direction: column;
 }
 
-// === Header ===
-ion-header ion-toolbar {
-  --background: #{$color-card-bg};
-
-  ion-title {
-    font-size: 17px;
-    font-weight: 700;
-    color: $color-text;
-  }
-
-  ion-button {
-    --color: #{$color-text-muted};
-  }
-}
-
-// === Content ===
-ion-content {
-  --background: #{$color-bg};
-}
-
 // === Shared card base ===
 ion-card {
-  --background: #{$color-card-bg};
-  border-radius: $radius-card;
+  --background: var(--app-surface);
+  border-radius: var(--app-radius-md);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   margin: 0 0 12px 0;
 
@@ -46,8 +24,8 @@ ion-card {
 
     ion-card-title {
       font-size: 17px;
-      font-weight: 700;
-      color: $color-text;
+      font-weight: var(--font-weight-bold);
+      color: var(--app-title);
     }
   }
 
@@ -65,13 +43,13 @@ ion-card {
 
     ion-label {
       font-size: 15px;
-      color: $color-text-muted;
+      color: var(--app-muted);
       margin: 10px 0;
     }
   }
 }
 
-// === Listas card — borda azul tracejada ===
+// === Listas card — dashed border ===
 .listas-card {
   border: 2px dashed $color-card-border;
   box-shadow: none;
@@ -93,30 +71,14 @@ ion-card {
       --border-color: #{$color-card-border};
       --border-color-checked: #{$color-card-border};
       --background-checked: #{$color-card-border};
-      --checkmark-color: #{$color-card-bg};
+      --checkmark-color: var(--app-surface);
       --border-width: 2px;
       margin-inline-end: 12px;
 
       &::part(label) {
         font-size: 15px;
-        color: $color-text-muted;
+        color: var(--app-muted);
       }
     }
-  }
-}
-
-// === Footer ===
-ion-footer ion-toolbar {
-  --background: #{$color-card-bg};
-  padding: 8px 16px;
-
-  ion-button {
-    --background: #{$color-primary};
-    --background-activated: var(--app-action-bg-active);
-    --background-hover: var(--app-action-bg-hover);
-    --border-radius: var(--app-action-radius);
-    --box-shadow: none;
-    --color: var(--app-action-text);
-    font-weight: 700;
   }
 }

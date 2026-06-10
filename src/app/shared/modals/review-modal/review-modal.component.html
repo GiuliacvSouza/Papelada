@@ -1,4 +1,4 @@
-<ion-header class="ion-no-border">
+<ion-header class="ion-no-border app-modal-header">
   <ion-toolbar>
     <ion-title>{{ title }}</ion-title>
     <ion-buttons slot="end">
@@ -9,110 +9,109 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="review-modal-content">
-  <ion-grid>
-    <ion-row>
-      <ion-col>
-        <ion-label class="field-label">Nota</ion-label>
-        <app-rating-stars
-          [(rating)]="rating"
-          size="large"
-        ></app-rating-stars>
-      </ion-col>
-    </ion-row>
+<ion-content class="app-modal-content">
+  <div class="review-form">
+    <!-- Nota -->
+    <ion-label class="review-section-title">Nota</ion-label>
+    <app-rating-stars
+      [(rating)]="rating"
+      size="large"
+    ></app-rating-stars>
 
-    <ion-row>
-      <ion-col>
-        <ion-item lines="full" class="comment-item">
-          <ion-label position="stacked">Comentario</ion-label>
-          <ion-textarea
-            [(ngModel)]="text"
-            autoGrow="true"
-            placeholder="Escreva o comentario"
-            rows="5"
-          ></ion-textarea>
-        </ion-item>
-      </ion-col>
-    </ion-row>
+    <div class="review-divider"></div>
 
+    <!-- Comentario -->
+    <ion-label class="review-section-title">Comentario</ion-label>
+    <ion-item lines="none" class="review-item">
+      <ion-textarea
+        [(ngModel)]="text"
+        autoGrow="true"
+        placeholder="Escreva o comentario"
+        rows="5"
+      ></ion-textarea>
+    </ion-item>
+
+    <div class="review-divider"></div>
+
+    <!-- Livros semelhantes -->
     <ion-row class="ion-align-items-center">
       <ion-col>
-        <ion-label class="field-label">Livros semelhantes</ion-label>
+        <ion-label class="review-section-title">Livros semelhantes</ion-label>
       </ion-col>
       <ion-col size="auto">
-        <ion-label class="photo-count">
+        <ion-label class="review-count-label">
           {{ recommendedBooks.length }}/{{ maxRecommendedBooks }}
         </ion-label>
       </ion-col>
     </ion-row>
 
-    <ion-row>
-      <ion-col>
+    <ion-button
+      expand="block"
+      fill="outline"
+      class="review-outline-btn"
+      [disabled]="isRecommendedBooksLimitReached"
+      (click)="openRecommendedBookSearch()"
+    >
+      <ion-icon slot="start" name="book-outline"></ion-icon>
+      Adicionar Livro Semelhante
+    </ion-button>
+
+    <ion-list
+      *ngIf="recommendedBooks.length > 0"
+      lines="none"
+      class="review-list"
+    >
+      <ion-item
+        *ngFor="let book of recommendedBooks"
+        class="review-list-item"
+      >
+        <ion-thumbnail slot="start">
+          <ion-img [src]="book.thumbnail || 'assets/no-book.svg'" [alt]="book.title"></ion-img>
+        </ion-thumbnail>
+        <ion-label>
+          <h2>{{ book.title }}</h2>
+          <p>{{ getRecommendedBookAuthors(book) }}</p>
+        </ion-label>
         <ion-button
-          expand="block"
-          fill="outline"
-          [disabled]="isRecommendedBooksLimitReached"
-          (click)="openRecommendedBookSearch()"
+          slot="end"
+          fill="clear"
+          (click)="removeRecommendedBook(book.id)"
         >
-          <ion-icon slot="start" name="book-outline"></ion-icon>
-          Adicionar Livro Semelhante
+          <ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
         </ion-button>
-      </ion-col>
-    </ion-row>
+      </ion-item>
+    </ion-list>
 
-    <ion-row *ngIf="recommendedBooks.length > 0">
-      <ion-col>
-        <ion-list lines="none" class="recommended-books-list">
-          <ion-item *ngFor="let book of recommendedBooks" class="recommended-book-item">
-            <ion-thumbnail slot="start">
-              <ion-img [src]="book.thumbnail || 'assets/no-book.svg'" [alt]="book.title"></ion-img>
-            </ion-thumbnail>
-            <ion-label>
-              <h2>{{ book.title }}</h2>
-              <p>{{ getRecommendedBookAuthors(book) }}</p>
-            </ion-label>
-            <ion-button
-              slot="end"
-              fill="clear"
-              (click)="removeRecommendedBook(book.id)"
-            >
-              <ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
-            </ion-button>
-          </ion-item>
-        </ion-list>
-      </ion-col>
-    </ion-row>
+    <div class="review-divider"></div>
 
+    <!-- Fotos -->
     <ion-row class="ion-align-items-center">
       <ion-col>
-        <ion-label class="field-label">Fotos</ion-label>
+        <ion-label class="review-section-title">Fotos</ion-label>
       </ion-col>
       <ion-col size="auto">
-        <ion-label class="photo-count">{{ photos.length }}/{{ maxPhotos }}</ion-label>
+        <ion-label class="review-count-label">{{ photos.length }}/{{ maxPhotos }}</ion-label>
       </ion-col>
     </ion-row>
 
-    <ion-row>
-      <ion-col>
-        <ion-button
-          expand="block"
-          fill="outline"
-          [disabled]="isPhotoLimitReached"
-          (click)="openPhotoOptions()"
-        >
-          <ion-icon slot="start" name="camera-outline"></ion-icon>
-          Adicionar Foto
-        </ion-button>
-      </ion-col>
-    </ion-row>
+    <ion-button
+      expand="block"
+      fill="outline"
+      class="review-outline-btn"
+      [disabled]="isPhotoLimitReached"
+      (click)="openPhotoOptions()"
+    >
+      <ion-icon slot="start" name="camera-outline"></ion-icon>
+      Adicionar Foto
+    </ion-button>
 
-    <ion-row *ngIf="photos.length > 0" class="photo-grid">
+    <ion-row *ngIf="photos.length > 0" class="review-photo-grid">
       <ion-col size="4" *ngFor="let photo of photos; let index = index">
-        <ion-card class="photo-card">
+        <ion-card class="review-photo-card">
           <ion-img [src]="photo" alt="Foto do comentario"></ion-img>
           <ion-button
             fill="clear"
-            class="remove-photo-btn"
+            class="review-photo-remove-btn"
             (click)="removePhoto(index)"
           >
             <ion-icon slot="icon-only" name="close-circle"></ion-icon>
@@ -120,16 +119,16 @@
         </ion-card>
       </ion-col>
     </ion-row>
-  </ion-grid>
+  </div>
 </ion-content>
 
-<ion-footer class="ion-no-border">
+<ion-footer class="ion-no-border app-modal-footer">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-button fill="clear" (click)="cancel()">Cancelar</ion-button>
+      <ion-button fill="clear" class="review-cancel-btn" (click)="cancel()">Cancelar</ion-button>
     </ion-buttons>
     <ion-buttons slot="end">
-      <ion-button (click)="save()">Guardar</ion-button>
+      <ion-button class="review-save-btn" (click)="save()">Guardar</ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-footer>

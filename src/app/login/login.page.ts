@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AlertController } from '@ionic/angular';
+import { AlertController, LoadingController, ModalController } from '@ionic/angular';
 
+import { ForgotPasswordModalComponent } from '../shared/modals/forgot-password-modal/forgot-password-modal.component';
 import { LibraryDataService } from '../shared/services/library-data.service';
 
 /**
@@ -12,7 +13,7 @@ import { LibraryDataService } from '../shared/services/library-data.service';
  * - Validacao com Reactive Forms
  * - Inicio de sessao local
  * - Navegacao para cadastro
- * - Recuperacao de senha
+ * - Recuperacao de senha com redefinicao local
  */
 @Component({
   selector: 'app-login',
@@ -28,6 +29,8 @@ export class LoginPage implements OnInit {
   constructor(
     private readonly alertController: AlertController,
     private readonly formBuilder: FormBuilder,
+    private readonly loadingController: LoadingController,
+    private readonly modalController: ModalController,
     private readonly router: Router,
     private readonly libraryDataService: LibraryDataService,
   ) {}
@@ -50,58 +53,158 @@ export class LoginPage implements OnInit {
   }
 
   /**
-   * Abre o modal de recuperacao de senha.
-   * Como o armazenamento e local, exibe a senha do utilizador encontrado.
+   * Abre o modal Material Design 3 de recuperacao de senha.
+   * Se o email existir, permite redefinir a senha diretamente.
    */
   async forgotPassword(): Promise<void> {
-    const inputAlert = await this.alertController.create({
+    const modal = await this.modalController.create({
+      component: ForgotPasswordModalComponent,
+      cssClass: 'forgot-password-modal',
+      showBackdrop: true,
+      backdropDismiss: true,
+      animated: true,
+      presentingElement: await this.modalController.getTop(),
+    });
+
+    await modal.present();
+
+    const { data, role } = await modal.onWillDismiss<{ email: string }>();
+
+    if (role !== 'recover' || !data?.email) {
+      return;
+    }
+
+    const email = data.email;
+    const result = this.libraryDataService.createPasswordResetToken(email);
+
+    if (!result) {
+      await this.showEmailNotFound();
+      return;
+    }
+
+    // Email found — show reset password dialog directly (local app, no email sending)
+    await this.showResetPasswordDialog(email);
+  }
+
+  /**
+   * Exibe dialogo para redefinir a senha do email informado.
+   */
+  private async showResetPasswordDialog(email: string): Promise<void> {
+    const alert = await this.alertController.create({
       cssClass: 'paper-form-alert',
-      header: 'Recuperar Senha',
-      message: 'Informe o email cadastrado para recuperar sua senha.',
+      header: 'Redefinir Senha',
+      message: `Nova senha para <strong>${email}</strong>`,
       inputs: [
         {
-          name: 'email',
-          type: 'email',
-          placeholder: 'Seu email',
+          cssClass: 'paper-alert-input',
+          name: 'newPassword',
+          placeholder: 'Nova senha',
+          type: 'password',
+          attributes: {
+            minlength: 3,
+          },
+        },
+        {
+          cssClass: 'paper-alert-input',
+          name: 'confirmPassword',
+          placeholder: 'Confirmar nova senha',
+          type: 'password',
+          attributes: {
+            minlength: 3,
+          },
         },
       ],
       buttons: [
+        { text: 'Cancelar', role: 'cancel' },
         {
-          text: 'Cancelar',
-          role: 'cancel',
-        },
-        {
-          text: 'Recuperar',
-          handler: (data) => {
-            const found = this.libraryDataService.findPasswordByEmail(data.email?.trim() ?? '');
-
-            if (!found) {
-              this.showPasswordResult(false, '');
-              return;
+          text: 'Redefinir',
+          handler: data => {
+            if (!data.newPassword || data.newPassword.length < 3) {
+              // Keep alert open and show error
+              return false;
             }
 
-            this.showPasswordResult(true, found);
+            if (data.newPassword !== data.confirmPassword) {
+              // Keep alert open and show error
+              return false;
+            }
+
+            return true;
           },
         },
       ],
     });
 
-    await inputAlert.present();
+    await alert.present();
+
+    const { data, role } = await alert.onWillDismiss<{
+      newPassword: string;
+      confirmPassword: string;
+    }>();
+
+    if (role === 'cancel' || !data?.newPassword) {
+      return;
+    }
+
+    if (data.newPassword !== data.confirmPassword) {
+      const errorAlert = await this.alertController.create({
+        cssClass: 'paper-form-alert',
+        header: 'Erro',
+        message: 'As senhas nao coincidem. Tente novamente.',
+        buttons: [{ text: 'OK', role: 'cancel' }],
+      });
+      await errorAlert.present();
+      return;
+    }
+
+    // Create a fresh token and use it to reset the password
+    const result = this.libraryDataService.createPasswordResetToken(email);
+    if (!result) {
+      await this.showGenericError();
+      return;
+    }
+
+    const success = await this.libraryDataService.resetPasswordWithToken(
+      result.token,
+      data.newPassword,
+    );
+
+    if (success) {
+      const successAlert = await this.alertController.create({
+        cssClass: 'paper-form-alert',
+        header: 'Senha Redefinida',
+        message: 'Sua senha foi redefinida com sucesso. Faca o login com a nova senha.',
+        buttons: [{ text: 'OK', role: 'cancel' }],
+      });
+      await successAlert.present();
+    } else {
+      await this.showGenericError();
+    }
   }
 
   /**
-   * Exibe o resultado da recuperacao de senha.
+   * Exibe alerta de email nao encontrado.
    */
-  private async showPasswordResult(found: boolean, password: string): Promise<void> {
+  private async showEmailNotFound(): Promise<void> {
     const alert = await this.alertController.create({
       cssClass: 'paper-form-alert',
-      header: found ? 'Senha Encontrada' : 'Email nao encontrado',
-      message: found
-        ? `Sua senha e: <strong>${password}</strong>`
-        : 'Nao encontramos nenhuma conta com esse email.',
+      header: 'Email nao encontrado',
+      message: 'Nao encontramos nenhuma conta com esse email.',
       buttons: [{ text: 'OK', role: 'cancel' }],
     });
+    await alert.present();
+  }
 
+  /**
+   * Exibe alerta de erro generico.
+   */
+  private async showGenericError(): Promise<void> {
+    const alert = await this.alertController.create({
+      cssClass: 'paper-form-alert',
+      header: 'Erro',
+      message: 'Nao foi possivel redefinir a senha. Tente novamente.',
+      buttons: [{ text: 'OK', role: 'cancel' }],
+    });
     await alert.present();
   }
 
@@ -115,19 +218,35 @@ export class LoginPage implements OnInit {
   /**
    * Autentica o utilizador com os valores do formulario reativo.
    */
-  onContinue(): void {
+  async onContinue(): Promise<void> {
     this.errorMessage = '';
 
     if (this.loginForm.invalid) {
-      this.errorMessage = 'Preencha todos os campos corretamente.';
+      if (this.loginForm.get('email')?.errors?.['required']) {
+        this.errorMessage = 'Preencha o email.';
+      } else if (this.loginForm.get('email')?.errors?.['email']) {
+        this.errorMessage = 'Informe um email válido.';
+      } else if (this.loginForm.get('password')?.errors?.['required']) {
+        this.errorMessage = 'Preencha a senha.';
+      } else {
+        this.errorMessage = 'Preencha todos os campos corretamente.';
+      }
       return;
     }
 
+    const loading = await this.loadingController.create({
+      message: 'Entrando...',
+      spinner: 'circles',
+    });
+    await loading.present();
+
     const { email, password } = this.loginForm.value;
-    const result = this.libraryDataService.login(email, password);
+    const result = await this.libraryDataService.loginAsync(email, password);
+
+    await loading.dismiss();
 
     if (!result.success) {
-      this.errorMessage = result.message || 'Nao foi possivel entrar.';
+      this.errorMessage = result.message || 'Não foi possível entrar.';
       return;
     }
 

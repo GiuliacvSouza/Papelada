@@ -1,33 +1,118 @@
-.review-modal-content {
-  --padding-bottom: 12px;
+// =============================================
+// REVIEW MODAL — page-specific overrides
+// Shared modal styles are in global.scss (.app-modal-header, .app-modal-content, .app-modal-footer).
+// =============================================
+
+$color-card-bg:       var(--app-surface);
+$color-text:          var(--app-title);
+$color-text-muted:    var(--app-muted);
+$color-action:        var(--app-action-bg);
+$color-action-hover:  var(--app-action-bg-hover);
+$color-action-active: var(--app-action-bg-active);
+$color-outline:       var(--app-action-outline);
+$color-outline-text:  var(--app-action-outline-text);
+$color-divider:       var(--app-border);
+$radius:              var(--app-radius-md);
+
+// =============================================
+// FORM WRAPPER
+// =============================================
+
+.review-form {
+  padding: 16px 16px 8px;
 }
 
-.field-label {
-  color: var(--app-title);
+// =============================================
+// SECTION TITLE
+// =============================================
+
+.review-section-title {
+  color: $color-text;
   display: block;
-  font-size: 14px;
-  font-weight: 700;
-  margin: 8px 0;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 8px;
 }
 
-.comment-item {
+// =============================================
+// DIVIDER
+// =============================================
+
+.review-divider {
+  border-top: 1px solid $color-divider;
+  margin: 16px 0;
+}
+
+// =============================================
+// RATING STARS
+// =============================================
+
+app-rating-stars {
+  display: block;
+  margin-bottom: 0;
+}
+
+// =============================================
+// TEXTAREA ITEM
+// =============================================
+
+.review-item {
+  --background: var(--auth-input-bg);
+  --border-color: $color-divider;
+  --border-radius: var(--app-radius-md);
+  --border-width: 0;
+  --highlight-height: 0;
+  --inner-border-width: 0;
+  --inner-padding-end: 12px;
+  --padding-start: 12px;
+  --min-height: 48px;
+  border: 1px solid $color-divider;
+  border-radius: var(--app-radius-md);
+  margin: 8px 0 0;
+
+  ion-textarea {
+    --color: var(--app-text);
+    --placeholder-color: #b0b0b0;
+    font-size: var(--font-size-md);
+    margin: 8px 0;
+  }
+}
+
+// =============================================
+// COUNT LABEL
+// =============================================
+
+.review-count-label {
+  color: $color-text-muted;
+  font-size: var(--font-size-xs);
+}
+
+// =============================================
+// OUTLINE BUTTON
+// =============================================
+
+.review-outline-btn {
   --background: transparent;
-  --padding-start: 0;
+  --border-color: #{$color-outline};
+  --border-radius: #{$radius};
+  --box-shadow: none;
+  --color: #{$color-outline-text};
+  font-weight: 700;
+  margin: 8px 0 0;
 }
 
-.photo-count {
-  color: var(--app-muted);
-  font-size: 12px;
-}
+// =============================================
+// BOOK LIST
+// =============================================
 
-.recommended-books-list {
+.review-list {
   background: transparent;
   padding: 0;
 }
 
-.recommended-book-item {
-  --background: var(--app-surface);
-  --border-radius: var(--app-radius-md);
+.review-list-item {
+  --background: #{$color-card-bg};
+  --border-radius: #{$radius};
   margin-bottom: 8px;
 
   ion-thumbnail {
@@ -37,46 +122,27 @@
   }
 
   h2 {
-    color: var(--app-title);
-    font-size: 14px;
+    color: $color-text;
+    font-size: var(--font-size-md);
     font-weight: 700;
     margin-bottom: 3px;
   }
 
   p {
-    color: var(--app-muted);
-    font-size: 12px;
+    color: $color-text-muted;
+    font-size: var(--font-size-xs);
   }
 }
 
-ion-button[fill="outline"] {
-  --background: transparent;
-  --border-color: var(--app-action-outline);
-  --border-radius: var(--app-action-radius);
-  --box-shadow: none;
-  --color: var(--app-action-outline-text);
-  font-weight: 700;
+// =============================================
+// PHOTO GRID
+// =============================================
+
+.review-photo-grid {
+  margin-top: var(--spacing-md);
 }
 
-ion-footer {
-  ion-button:not([fill="clear"]) {
-    --background: var(--app-action-bg);
-    --background-activated: var(--app-action-bg-active);
-    --border-radius: var(--app-action-radius);
-    --box-shadow: none;
-    --color: var(--app-action-text);
-  }
-
-  ion-button[fill="clear"] {
-    --color: var(--app-action-outline-text);
-  }
-}
-
-.photo-grid {
-  margin-top: 8px;
-}
-
-.photo-card {
+.review-photo-card {
   border-radius: 8px;
   height: 96px;
   margin: 0;
@@ -90,7 +156,7 @@ ion-footer {
   }
 }
 
-.remove-photo-btn {
+.review-photo-remove-btn {
   --color: var(--app-surface);
   --padding-end: 0;
   --padding-start: 0;
@@ -105,4 +171,23 @@ ion-footer {
     filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
     font-size: 24px;
   }
+}
+
+// =============================================
+// FOOTER BUTTONS
+// =============================================
+
+.review-cancel-btn {
+  --color: #{$color-outline-text};
+  font-weight: 600;
+}
+
+.review-save-btn {
+  --background: #{$color-action};
+  --background-activated: #{$color-action-active};
+  --background-hover: #{$color-action-hover};
+  --border-radius: #{$radius};
+  --box-shadow: none;
+  --color: var(--app-action-text);
+  font-weight: 700;
 }

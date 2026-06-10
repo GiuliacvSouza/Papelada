@@ -48,23 +48,4 @@
 
 </ion-content>
 
-<ion-footer class="ion-no-border">
-  <ion-tab-bar class="bottom-tab-bar">
-    <ion-tab-button tab="home" class="tab-button tab-button--active" routerLink="/home" routerDirection="root">
-      <ion-icon name="home"></ion-icon>
-      <ion-label>Inicio</ion-label>
-    </ion-tab-button>
-    <ion-tab-button tab="library" class="tab-button" routerLink="/library" routerDirection="root">
-      <ion-icon name="book-outline"></ion-icon>
-      <ion-label>Biblioteca</ion-label>
-    </ion-tab-button>
-    <ion-tab-button tab="list" class="tab-button" routerLink="/collections" routerDirection="root">
-      <ion-icon name="list-outline"></ion-icon>
-      <ion-label>Listas</ion-label>
-    </ion-tab-button>
-    <ion-tab-button tab="search" class="tab-button" routerLink="/search" routerDirection="root">
-      <ion-icon name="search-outline"></ion-icon>
-      <ion-label>Buscar</ion-label>
-    </ion-tab-button>
-  </ion-tab-bar>
-</ion-footer>
+<app-tab-bar activeTab="home"></app-tab-bar>

@@ -32,39 +32,53 @@
 
 .books-grid__col--selectable {
   cursor: pointer;
-}
-
-.books-grid__item {
-  --background: transparent;
-  --inner-padding-end: 0;
-  --min-height: auto;
-  --padding-end: 0;
-  --padding-start: 0;
-  overflow: visible;
   position: relative;
-
-  app-book-card {
-    display: block;
-    width: 100%;
-  }
 }
 
-.books-grid__checkbox {
-  --background: var(--app-surface);
-  --border-color: var(--app-warm);
-  --border-color-checked: var(--app-warm);
-  --checkbox-background-checked: var(--app-warm);
-  left: 8px;
-  margin: 0;
+/* --- Android-style selection overlay ---
+   Absolutely positioned on top of the unchanged card.
+   Does NOT alter card size, layout, or grid. */
+.books-grid__selector {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: 14px;
+}
+
+/* Check icon: top-left corner, semi-transparent when unselected */
+.books-grid__check-icon {
   position: absolute;
   top: 8px;
-  z-index: 2;
+  left: 8px;
+  font-size: 26px;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
+  pointer-events: auto;
+}
+
+/* Unselected: subtle outline circle */
+.books-grid__col--selectable:not(.books-grid__col--selected) .books-grid__check-icon {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Selected: filled checkmark + dim overlay on card */
+.books-grid__col--selected .books-grid__check-icon {
+  color: var(--app-warm, #c8a96e);
+}
+
+.books-grid__col--selected .books-grid__selector {
+  background: rgba(200, 169, 110, 0.10);
+  box-shadow: inset 0 0 0 2px var(--app-warm, #c8a96e);
 }
 
 .books-grid__col--selected app-book-card {
-  outline: 2px solid var(--app-warm);
-  outline-offset: 3px;
+  opacity: 0.92;
 }
+
+/* --- Scroll layout --- */
 
 .books-grid--scroll {
   --books-grid-bottom: 8px;

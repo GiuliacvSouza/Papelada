@@ -58,11 +58,6 @@
           <ion-label>{{ user.favoriteGenres.join(', ') || 'Generos favoritos' }}</ion-label>
         </ion-item>
 
-        <ion-item lines="none">
-          <ion-icon slot="start" name="ellipsis-horizontal-outline" class="item-icon"></ion-icon>
-          <ion-label>{{ user.passwordMask }}</ion-label>
-        </ion-item>
-
       </ion-list>
     </ion-card-content>
   </ion-card>
@@ -102,7 +97,7 @@
         <ion-searchbar
           placeholder="Pesquisar generos"
           [showCancelButton]="'never'"
-          class="modal-searchbar"
+          class="app-searchbar"
           [value]="genreSearch"
           (ionInput)="onGenreSearchChange($event)"
         ></ion-searchbar>

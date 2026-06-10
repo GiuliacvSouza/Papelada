@@ -1,9 +1,8 @@
-// ion-searchbar: herda o padrão global.
-// .custom-searchbar mantida por compatibilidade com o HTML existente — sem redefinições.
-.custom-searchbar {
-  // Os valores abaixo já estão definidos globalmente em ion-searchbar.
-  // Mantemos a classe vazia para não quebrar o binding no HTML.
-}
+// =============================================
+// SEARCH PAGE STYLES
+// Shared styles (.app-searchbar, .page-spinner, .state-text)
+// are in global.scss.
+// =============================================
 
 .search-toolbar {
   --min-height: 52px;
@@ -23,10 +22,3 @@
     font-size: 22px;
   }
 }
-
-.page-spinner {
-  display: block;
-  margin: 24px auto;
-}
-
-// .state-text já definido globalmente

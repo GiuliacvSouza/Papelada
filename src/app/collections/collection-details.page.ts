@@ -109,14 +109,14 @@ export class CollectionDetailsPage implements OnInit {
   }
 
   /**
-   * Ativa o modo de edicao.
+   * Ativa o modo de selecao.
    */
   enterEditMode(): void {
     this.isEditing = true;
   }
 
   /**
-   * Sai do modo de edicao e limpa a selecao.
+   * Sai do modo de selecao e limpa a selecao.
    */
   cancelEditing(): void {
     this.isEditing = false;
@@ -379,16 +379,15 @@ export class CollectionDetailsPage implements OnInit {
     return book.id === undefined || book.id === null ? '' : String(book.id);
   }
 
-  /**
-   * Apresenta uma mensagem curta no rodape.
-   */
   private async presentToast(message: string): Promise<void> {
     const toast = await this.toastController.create({
       message,
-      duration: 2000,
+      duration: 2200,
       position: 'bottom',
     });
 
     await toast.present();
   }
 }
+
+

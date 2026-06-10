@@ -1,20 +1,45 @@
+// =============================================
+// RECOMMENDED BOOK SEARCH MODAL
+// Searchbar uses global .app-searchbar class.
+// =============================================
+
 .recommended-search-content {
   --padding-bottom: 16px;
 }
 
-ion-searchbar {
-  padding-inline: 0;
+// --- Search row: field + action icon, with consistent margins ---
+
+.recommended-search-wrapper {
+  padding: 0 var(--app-page-x);
 }
 
-.search-btn {
-  --background: var(--app-fab);
-  --background-activated: var(--app-fab-active);
-  --background-hover: var(--app-fab-hover);
+.recommended-search-row {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+
+  ion-searchbar.app-searchbar {
+    flex: 1;
+    padding-inline: 0;
+  }
+}
+
+.recommended-search-action {
+  --background: var(--app-action-bg);
+  --background-activated: var(--app-action-bg-active);
+  --background-hover: var(--app-action-bg-hover);
   --border-radius: 50%;
   --box-shadow: none;
-  height: 52px;
-  margin: 8px 0 0;
-  width: 52px;
+  --color: var(--app-action-text);
+  flex-shrink: 0;
+  height: 42px;
+  margin: 0;
+  width: 42px;
+
+  ion-icon {
+    font-size: 20px;
+  }
 }
 
 .search-spinner {

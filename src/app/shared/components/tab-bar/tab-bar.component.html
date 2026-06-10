@@ -1,0 +1,15 @@
+<ion-footer class="ion-no-border">
+  <ion-tab-bar class="bottom-tab-bar">
+    <ion-tab-button
+      *ngFor="let tab of tabs"
+      class="tab-button"
+      [class.tab-button--active]="activeTab === tab.key"
+      [attr.tab]="tab.key"
+      [routerLink]="tab.route"
+      routerDirection="root"
+    >
+      <ion-icon [name]="activeTab === tab.key ? tab.iconOn : tab.iconOff"></ion-icon>
+      <ion-label>{{ tab.label }}</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-footer>

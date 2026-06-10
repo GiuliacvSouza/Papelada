@@ -13,64 +13,64 @@
     <ion-row class="ion-justify-content-center ion-align-items-center login-row">
       <ion-col size="12" size-sm="10" size-md="8" size-lg="6">
 
-        <ion-card class="login-card">
+        <ion-card class="auth-card">
           <ion-card-content>
 
             <ion-text class="card-title">
               <h1>Login</h1>
             </ion-text>
 
-            <ion-text *ngIf="errorMessage" color="danger" class="form-error">
+            <ion-text *ngIf="errorMessage" color="danger" class="auth-error">
               <p>{{ errorMessage }}</p>
             </ion-text>
 
             <form [formGroup]="loginForm">
               <!-- Email Field -->
-              <ion-row class="label-row">
+              <ion-row class="auth-label-row">
                 <ion-col>
-                  <ion-label class="field-label">Email</ion-label>
+                  <ion-label class="auth-field-label">Email</ion-label>
                 </ion-col>
                 <ion-col class="ion-text-end">
-                  <ion-label class="required-label">Obrigatório</ion-label>
+                  <ion-label class="auth-required-label">Obrigatório</ion-label>
                 </ion-col>
               </ion-row>
 
-              <ion-item class="form-item" [class.item-valid]="loginForm.get('email')?.valid && loginForm.get('email')?.touched">
+              <ion-item class="auth-item" [class.item-valid]="loginForm.get('email')?.valid && loginForm.get('email')?.touched">
                 <ion-input
                   type="email"
                   placeholder="hola@soytian.tech"
                   formControlName="email"
-                  class="form-input">
+                  class="auth-input">
                 </ion-input>
-                <ion-icon *ngIf="loginForm.get('email')?.valid && loginForm.get('email')?.touched" name="checkmark-circle" color="success" slot="end" class="validation-icon"></ion-icon>
+                <ion-icon *ngIf="loginForm.get('email')?.valid && loginForm.get('email')?.touched" name="checkmark-circle" color="success" slot="end" class="auth-validation-icon"></ion-icon>
               </ion-item>
 
               <!-- Senha Field -->
-              <ion-row class="label-row">
+              <ion-row class="auth-label-row">
                 <ion-col>
-                  <ion-label class="field-label">Senha</ion-label>
+                  <ion-label class="auth-field-label">Senha</ion-label>
                 </ion-col>
                 <ion-col class="ion-text-end">
-                  <ion-label class="required-label">Obrigatório</ion-label>
+                  <ion-label class="auth-required-label">Obrigatório</ion-label>
                 </ion-col>
               </ion-row>
 
-              <ion-item class="form-item">
+              <ion-item class="auth-item">
                 <ion-input
                   [type]="showPassword ? 'text' : 'password'"
                   placeholder="Senha"
                   formControlName="password"
-                  class="form-input">
+                  class="auth-input">
                 </ion-input>
-                <ion-button fill="clear" slot="end" (click)="togglePassword()" class="eye-btn">
+                <ion-button fill="clear" slot="end" (click)="togglePassword()" class="auth-eye-btn">
                   <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'" color="medium"></ion-icon>
                 </ion-button>
               </ion-item>
 
               <ion-row>
                 <ion-col>
-                  <ion-text class="forgot-text" (click)="forgotPassword()">
-                    <p>Esqueceu Sua Senha</p>
+                  <ion-text class="auth-forgot-text" (click)="forgotPassword()">
+                    <p>Esqueceu sua senha?</p>
                   </ion-text>
                 </ion-col>
               </ion-row>
@@ -86,12 +86,12 @@
             </form>
 
             <!-- Register Link -->
-            <ion-row class="register-row">
+            <ion-row class="auth-register-row">
               <ion-col class="ion-text-center">
-                <ion-text class="no-account-text">
+                <ion-text class="auth-no-account-text">
                   <span>Não tem uma conta? </span>
                 </ion-text>
-                <ion-text class="cadastre-link" (click)="goToCadastro()">
+                <ion-text class="auth-cadastre-link" (click)="goToCadastro()">
                   <span>CADASTRE-SE</span>
                 </ion-text>
               </ion-col>

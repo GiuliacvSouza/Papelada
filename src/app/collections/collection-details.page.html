@@ -3,44 +3,62 @@
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/collections"></ion-back-button>
     </ion-buttons>
-    <ion-title class="page-title">Colecao</ion-title>
+    <ion-title class="page-title">{{ isEditing ? selectedCountLabel : 'Colecao' }}</ion-title>
     <ion-buttons slot="end">
-      <ion-button class="avatar-btn" fill="clear" routerLink="/perfil" routerDirection="forward">
+      <ion-button
+        *ngIf="!isEditing"
+        class="avatar-btn"
+        fill="clear"
+        routerLink="/perfil"
+        routerDirection="forward"
+      >
         <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+      </ion-button>
+      <ion-button
+        *ngIf="!isEditing"
+        fill="clear"
+        (click)="enterEditMode()"
+        aria-label="Selecionar livros"
+      >
+        <ion-icon slot="icon-only" name="checkmark-circle-outline"></ion-icon>
+      </ion-button>
+      <ion-button
+        *ngIf="isEditing"
+        fill="clear"
+        (click)="cancelEditing()"
+        aria-label="Sair da selecao"
+      >
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [class.collection-content--editing]="isEditing">
+<ion-content>
   <ion-text *ngIf="errorMessage" color="danger" class="state-text">
     <p>{{ errorMessage }}</p>
   </ion-text>
 
   <ng-container *ngIf="collection">
     <section class="collection-header">
-      <div class="collection-title-row">
-        <div class="collection-title-copy">
-          <ion-label class="collection-title">{{ collection.name }}</ion-label>
-          <ion-text class="collection-description">
-            <p>{{ collection.description || 'Sem descricao.' }}</p>
-          </ion-text>
-          <ion-text class="collection-count">
-            <p>{{ bookCountLabel }}</p>
-          </ion-text>
-        </div>
-
-        <ion-button
-          class="title-edit-btn"
-          [class.title-edit-btn--active]="isEditing"
-          fill="clear"
-          (click)="enterEditMode()"
-          aria-label="Editar colecao"
-        >
-          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
-        </ion-button>
-      </div>
+      <ion-label class="collection-title">{{ collection.name }}</ion-label>
+      <ion-text *ngIf="collection.description" class="collection-description">
+        <p>{{ collection.description }}</p>
+      </ion-text>
+      <ion-text class="collection-count">
+        <p>{{ bookCountLabel }}</p>
+      </ion-text>
     </section>
+
+    <ion-button
+      *ngIf="!collection.description && !isEditing"
+      fill="clear"
+      class="collection-add-desc-btn"
+      (click)="onEditCollectionDetails()"
+    >
+      <ion-icon slot="start" name="add-outline"></ion-icon>
+      Adicionar descricao
+    </ion-button>
 
     <ion-text *ngIf="collection.books.length === 0" class="state-text">
       <p>Esta colecao ainda nao tem livros.</p>
@@ -54,65 +72,40 @@
       (bookClick)="onBookClick($event)"
       (bookSelect)="onBookSelectionChange($event)"
     ></app-books-grid>
-
-    <div *ngIf="isEditing" class="collection-edit-panel">
-      <ion-text *ngIf="hasSelection" class="selection-count">
-        <p>{{ selectedCountLabel }}</p>
-      </ion-text>
-
-      <div class="collection-edit-actions">
-        <button
-          type="button"
-          class="collection-edit-action"
-          aria-label="Selecionar todos"
-          (click)="selectAllBooks()"
-        >
-          <ion-icon name="checkbox-outline"></ion-icon>
-          <span>Selecionar</span>
-        </button>
-
-        <button
-          type="button"
-          class="collection-edit-action"
-          aria-label="Editar colecao"
-          (click)="onEditCollectionDetails()"
-        >
-          <ion-icon name="create-outline"></ion-icon>
-          <span>Editar</span>
-        </button>
-
-        <button
-          type="button"
-          class="collection-edit-action"
-          aria-label="Mover para colecao"
-          [disabled]="!hasSelection"
-          (click)="openCollectionsModal()"
-        >
-          <ion-icon name="albums-outline"></ion-icon>
-          <span>Mover</span>
-        </button>
-
-        <button
-          type="button"
-          class="collection-edit-action"
-          aria-label="Remover selecionados"
-          [disabled]="!hasSelection"
-          (click)="removeSelectedBooks()"
-        >
-          <ion-icon name="trash-outline"></ion-icon>
-          <span>Remover</span>
-        </button>
-
-        <button
-          type="button"
-          class="collection-edit-action"
-          aria-label="Cancelar edicao"
-          (click)="cancelEditing()"
-        >
-          <ion-icon name="close-outline"></ion-icon>
-          <span>Cancelar</span>
-        </button>
-      </div>
-    </div>
   </ng-container>
 </ion-content>
+
+<ion-footer *ngIf="isEditing" class="ion-no-border">
+  <ion-toolbar class="selection-footer-toolbar">
+    <ion-buttons class="selection-footer-buttons">
+      <ion-button
+        fill="clear"
+        class="selection-footer-btn"
+        (click)="selectAllBooks()"
+      >
+        <ion-icon slot="start" name="checkbox-outline"></ion-icon>
+        <ion-label>Selecionar todos</ion-label>
+      </ion-button>
+
+      <ion-button
+        fill="clear"
+        class="selection-footer-btn"
+        [disabled]="!hasSelection"
+        (click)="openCollectionsModal()"
+      >
+        <ion-icon slot="start" name="albums-outline"></ion-icon>
+        <ion-label>Mover</ion-label>
+      </ion-button>
+
+      <ion-button
+        fill="clear"
+        class="selection-footer-btn selection-footer-btn--danger"
+        [disabled]="!hasSelection"
+        (click)="removeSelectedBooks()"
+      >
+        <ion-icon slot="start" name="trash-outline"></ion-icon>
+        <ion-label>Remover</ion-label>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>
